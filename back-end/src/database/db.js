@@ -1,9 +1,15 @@
-import mongoose from "mongoose"
+import mongoose from "mongoose";
 
-const connetcDatabase = () => {
-    console.log("Aguarde enquanto a conexão com o banco de dados é estabelecida")
-    
-    mongoose.connect( process.env.MONGODB_URI, { useNewUrlParser: true, useUnifiedTopology: true }).then(() => console.log("Conexão com o MongoDB Atlas estabelecida")).catch((error) => console.log(error));
+const connectDatabase = async () => {
+    const uri = process.env.MONGODB_URI;
+
+    if (!uri) {
+        throw new Error("Variável de ambiente MONGODB_URI não configurada.");
+    }
+
+    console.log("Aguarde enquanto a conexão com o banco de dados é estabelecida...");
+    await mongoose.connect(uri);
+    console.log("Conexão com o MongoDB Atlas estabelecida.");
 };
 
-export default connetcDatabase;
+export default connectDatabase;
