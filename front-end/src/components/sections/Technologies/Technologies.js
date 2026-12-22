@@ -1,104 +1,149 @@
 import React, { useState, useEffect } from "react";
-import api from '../../../api.js';
-
+import { getTechnologiesByCategory } from "../../../services/technologiesService";
+import { TECH_CATEGORIES } from "../../../constants/portfolio";
+import AnimatedSection from "../../shared/AnimatedSection.jsx";
 import "./Technologies.css";
 
-import AnimatedSection from '../../shared/AnimatedSection.jsx';
-import Loader from '../../shared/Loader/Loader.js';
-
-function Technologies({ isDarkTheme }) {
-    const [tecnologia, setTecnologia] = useState([]);
-    const [categoria, setCategoria] = useState('');
+function Technologies() {
+    const [tecnologias, setTecnologias] = useState([]);
+    const [categoria, setCategoria] = useState("");
     const [containerColor, setContainerColor] = useState("var(--container-icon)");
-    var cores = "--container-icon";
+    const [isLoading, setIsLoading] = useState(false);
+    const [error, setError] = useState("");
 
     useEffect(() => {
+        if (!categoria) return undefined;
+
+        let isMounted = true;
         const fetchTechnologies = async () => {
+            setIsLoading(true);
+            setError("");
             try {
-                if (categoria) {
-                    const response = await api.get(`/tec/categoria/${categoria}`);
-                    console.log(`Resposta da API - Categoria ${categoria}`, response);
-
-                    if (response.status === 200) {
-                        const data = response.data || [];
-                        console.log("Dados das tecnologias: ", data);
-
-                        setTecnologia(data);
-                    } else {
-                        console.error("Erro na resposta da API: ", response.status);
-                    }
+                const data = await getTechnologiesByCategory(categoria);
+                if (isMounted) {
+                    setTecnologias(data);
                 }
-            } catch (error) {
-                console.error("Erro ao buscar as Technologias: ", error);
+            } catch {
+                if (isMounted) {
+                    setTecnologias([]);
+                    setError("Não foi possível carregar as tecnologias agora.");
+                }
+            } finally {
+                if (isMounted) {
+                    setIsLoading(false);
+                }
             }
         };
-        fetchTechnologies(); //chama a função sempre que a categoria mudar
+
+        fetchTechnologies();
+        return () => {
+            isMounted = false;
+        };
     }, [categoria]);
 
-    const handleCategoriaClick = (novaCategoria, cor) => {
+    const handleCategoriaClick = (novaCategoria, colorVar) => {
         setCategoria(novaCategoria);
-        setContainerColor(`var(${cor})`);
+        setContainerColor(`var(${colorVar})`);
     };
 
     const handleResetClick = () => {
-        setCategoria(''); // Reseta a categoria para voltar ao texto principal
-        setTecnologia([]); // Limpa as tecnologias, se necessário
-        setContainerColor(`var(${cores})`);
+        setCategoria("");
+        setTecnologias([]);
+        setError("");
+        setContainerColor("var(--container-icon)");
     };
 
     return (
         <AnimatedSection>
             <div className="container-tech">
-                <div className="browser-bar-tech">
-                    <div className="circle-tech "></div>
-                    <div className="circle-tech "></div>
-                    <div className="circle-tech "></div>
+                <div className="browser-bar-tech" aria-hidden="true">
+                    <div className="circle-tech"></div>
+                    <div className="circle-tech"></div>
+                    <div className="circle-tech"></div>
                 </div>
                 <div className="separator-line-tech"></div>
 
                 <h1 className="titulo-section-tech">Hard Skills</h1>
 
-                <div className="group-button">
+                <div className="group-button" role="tablist" aria-label="Categorias de tecnologias">
                     {categoria && (
-                        <button className="btn-reset" onClick={handleResetClick}>Voltar</button>
+                        <button
+                            type="button"
+                            className="btn-reset"
+                            onClick={handleResetClick}
+                        >
+                            Voltar
+                        </button>
                     )}
-                    <button className="button-tech btn-outro" onClick={() => handleCategoriaClick('outros', "--btn-outro")}>Outros</button>
-                    <button className="button-tech btn-back" onClick={() => handleCategoriaClick('back-end', "--btn-back")}>Back-end</button>
-                    <button className="button-tech btn-front" onClick={() => handleCategoriaClick('front-end', "--btn-front")}>Front-end</button>
+                    {TECH_CATEGORIES.map((cat) => (
+                        <button
+                            type="button"
+                            key={cat.key}
+                            role="tab"
+                            aria-selected={categoria === cat.key}
+                            className={`button-tech ${cat.className} ${
+                                categoria === cat.key ? "is-active" : ""
+                            }`}
+                            onClick={() => handleCategoriaClick(cat.key, cat.colorVar)}
+                        >
+                            {cat.label}
+                        </button>
+                    ))}
                 </div>
 
-                <div className="container-icon"  style={{ background: containerColor }}>
+                <div className="container-icon" style={{ background: containerColor }}>
                     {!categoria && (
-                        <div>
+                        <div className="tech-intro">
                             <p className="texto-tech">
-                                Essas são as linguagens, bibliotecas, frameworks e ferramentas com as quais tenho experiência,
-                                juntamente com meu nível de proficiência em cada uma delas. Clique em uma categoria para
-                                ver mais detalhes.
+                                Essas são as linguagens, bibliotecas, frameworks e ferramentas com as quais tenho experiência, juntamente com meu nível de proficiência em cada uma delas. Clique em uma categoria para ver mais detalhes.
                             </p>
-                            <h2>Tech.</h2>
+                            <h2 aria-hidden="true">Tech.</h2>
                         </div>
                     )}
-                    {categoria && tecnologia.length === 0 && (
+
+                    {categoria && isLoading && (
                         <div className="container-carregando">
-                            <p className="texto-tech">Carregando!</p>
-                            <div  className="centralizar-spinner">
+                            <p className="texto-tech-status">Carregando tecnologias...</p>
+                            <div className="centralizar-spinner">
                                 <div className="spinner"></div>
                             </div>
                         </div>
                     )}
-                    {categoria && tecnologia.length > 0 && (
-                        tecnologia.map((tech) => (
-                            <div className="tech-item" key={tech._id}>
-                                <p className="tech-name">{tech.name}</p>
-                                <img className="tech-img" src={tech.icon} alt={tech.name} />
-                                <p className="tech-nivel">{tech.nivel}</p>
-                            </div>
-                        ))
+
+                    {categoria && !isLoading && error && (
+                        <div className="container-carregando">
+                            <p className="texto-tech-status">{error}</p>
+                        </div>
+                    )}
+
+                    {categoria && !isLoading && !error && tecnologias.length === 0 && (
+                        <div className="container-carregando">
+                            <p className="texto-tech-status">
+                                Nenhuma tecnologia cadastrada nesta categoria ainda.
+                            </p>
+                        </div>
+                    )}
+
+                    {categoria && !isLoading && !error && tecnologias.length > 0 && (
+                        <div className="tech-grid">
+                            {tecnologias.map((tech) => (
+                                <div className="tech-item" key={tech._id || tech.name}>
+                                    <p className="tech-name">{tech.name}</p>
+                                    <img
+                                        className="tech-img"
+                                        src={tech.icon}
+                                        alt={tech.name}
+                                        loading="lazy"
+                                    />
+                                    <span className="tech-nivel">{tech.nivel}</span>
+                                </div>
+                            ))}
+                        </div>
                     )}
                 </div>
             </div>
         </AnimatedSection>
-    )
+    );
 }
 
 export default Technologies;

@@ -1,93 +1,97 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-
 import { logoLight, logoDark } from "../../../assets/images.js";
+import { PROFILE, NAV_ITEMS } from "../../../constants/portfolio.js";
+import { useTheme } from "../../../context/ThemeContext";
+import ThemeToggleButton from "../../shared/ThemeToggleButton.js";
 import "./Header.css";
 
-import ThemeToggleButton from "../../shared/ThemeToggleButton.js";
+function Navbar() {
+    const [menuOpen, setMenuOpen] = useState(false);
+    const { isDarkTheme } = useTheme();
 
-function Navbar({ onThemeChange }) {
-    const [active, setActive] = useState("nav_menu");
-    const [icon, setIcon] = useState("nav_toggler");
-    const [isDarkTheme, setIsDarkTheme] = useState(false); // Estado para o tema
-
-    const navigate = useNavigate();
-
-    // Atualiza o estado do tema quando a função onThemeChange é chamada
     useEffect(() => {
-        onThemeChange(isDarkTheme); // Notifica o pai sobre o tema atual
-    }, [isDarkTheme, onThemeChange]);
+        const handleKeyDown = (event) => {
+            if (event.key === "Escape") {
+                setMenuOpen(false);
+            }
+        };
+        window.addEventListener("keydown", handleKeyDown);
+        return () => window.removeEventListener("keydown", handleKeyDown);
+    }, []);
 
-    // Função para alternar entre os estados 'active' e 'icon' ao clicar no ícone do menu
     const navToggle = () => {
-        setActive(active === "nav_menu" ? "nav_menu nav_active" : "nav_menu");
-        setIcon(icon === "nav_toggler" ? "nav_toggler toggle" : "nav_toggler");
+        setMenuOpen((prev) => !prev);
     };
 
-    const handleThemeChange = (isDark) => {
-        setIsDarkTheme(isDark);
-    };
-
-    const scrollToSection = (id) => {
+    const scrollToSection = (event, id) => {
+        event.preventDefault();
+        setMenuOpen(false);
         const section = document.getElementById(id);
         if (section) {
-            section.scrollIntoView({ behavior: 'smooth' }); // Rola suavemente até a seção
+            section.scrollIntoView({ behavior: "smooth" });
         }
     };
 
     return (
-        <nav className="nav">
-            <div className="header_container">
-                {/* Troca dinâmica da logo com base no estado do tema */}
-                <a href="https://www.linkedin.com/in/laysabernardes/">
-                    <img
-                        className="header_logo"
-                        src={isDarkTheme ? logoDark : logoLight} // Troca de logo com base no tema
-                        alt="Logo escrito LB de letra cursiva"
-                    />
-                </a>
-                <p className="header_titulo">Laysa.</p>
-            </div>
+        <header className="site-header">
+            <nav className="nav" aria-label="Navegação principal">
+                <div className="header_container">
+                    <a
+                        href={PROFILE.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="header_brand_link"
+                    >
+                        <img
+                            className="header_logo"
+                            src={isDarkTheme ? logoDark : logoLight}
+                            alt="Logo escrito LB em letra cursiva"
+                        />
+                        <span className="header_titulo">{PROFILE.shortName}</span>
+                    </a>
+                </div>
 
-            <div className="nav_lista">
-                <ul className={active}>
-                    <li>
-                        <a onClick={() => scrollToSection('presentation')} className="nav_link">
-                            Home
-                        </a>
-                    </li>
+                <div className="nav_lista">
+                    <ul className={`nav_menu ${menuOpen ? "nav_active" : ""}`}>
+                        {NAV_ITEMS.map((item) => (
+                            <li key={item.id}>
+                                <a
+                                    href={`#${item.id}`}
+                                    onClick={(e) => scrollToSection(e, item.id)}
+                                    className="nav_link"
+                                >
+                                    {item.label}
+                                </a>
+                            </li>
+                        ))}
+                        <li className="nav_theme_item">
+                            <ThemeToggleButton id="header-darkmode-toggle" />
+                        </li>
+                    </ul>
+                </div>
 
-                    <li>
-                        <a onClick={() =>  scrollToSection('technologies')} className="nav_link">
-                            Tech
-                        </a>
-                    </li>
+                <button
+                    type="button"
+                    onClick={navToggle}
+                    className={`nav_toggler ${menuOpen ? "toggle" : ""}`}
+                    aria-label={menuOpen ? "Fechar menu de navegação" : "Abrir menu de navegação"}
+                    aria-expanded={menuOpen}
+                >
+                    <span className="line1"></span>
+                    <span className="line2"></span>
+                    <span className="line3"></span>
+                </button>
+            </nav>
 
-                    <li>
-                        <a onClick={() => scrollToSection('projects')} className="nav_link">
-                            Projetos
-                        </a>
-                    </li>
-
-                    <li>
-                        <a onClick={() => scrollToSection('contact')} className="nav_link">
-                            Contato
-                        </a>
-                    </li>
-
-                    {/* Passar a função para o ThemeToggleButton para monitorar a troca de tema */}
-                    <ThemeToggleButton onThemeChange={handleThemeChange} />
-                </ul>
-            </div>
-
-            {/* Ícone do menu (hamburguer) para telas menores */}
-            <div onClick={navToggle} className={icon}>
-                <div className="line1"></div>
-                <div className="line2"></div>
-                <div className="line3"></div>
-            </div>
-        </nav>
-    )
+            {menuOpen && (
+                <div
+                    className="nav_backdrop"
+                    onClick={() => setMenuOpen(false)}
+                    aria-hidden="true"
+                />
+            )}
+        </header>
+    );
 }
 
 export default Navbar;

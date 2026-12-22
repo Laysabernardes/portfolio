@@ -1,130 +1,242 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import api from '../../../api';
-
-import AnimatedSection from '../../shared/AnimatedSection.jsx';
-
+import { getProjects } from "../../../services/projectsService";
+import AnimatedSection from "../../shared/AnimatedSection.jsx";
 import "./Projects.css";
 
 function Projects() {
     const [projects, setProjects] = useState([]);
     const [currentPage, setCurrentPage] = useState(1);
-    const [direction, setDirection] = useState(0);
+    const [direction, setDirection] = useState(1);
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState("");
 
-    useEffect(() => {
-        const fetchProjects = async () => {
-            try {
-                const response = await api.get('/proj');
-                console.log("Resposta da API - Projetos", response);
-
-                if (response.status === 200) {
-                    const data = response.data || [];
-                    console.log("Dados dos projetos: ", data);
-                    setProjects(data);
-                } else {
-                    console.error("Erro na resposta da API: ", response.status);
-                }
-            } catch (error) {
-                console.error("Erro ao buscar os Projetos: ", error);
-            }
-        };
-        fetchProjects();
+    const loadProjects = useCallback(async () => {
+        setIsLoading(true);
+        setError("");
+        try {
+            const data = await getProjects();
+            setProjects(data);
+            setCurrentPage(1);
+        } catch {
+            setError("Não foi possível carregar os projetos no momento.");
+        } finally {
+            setIsLoading(false);
+        }
     }, []);
 
-    // Funções para mudar de página
+    useEffect(() => {
+        loadProjects();
+    }, [loadProjects]);
+
     const nextPage = () => {
         if (currentPage < projects.length) {
-            setDirection(1); // Definindo direção para direita
-            setCurrentPage(currentPage + 1);
+            setDirection(1);
+            setCurrentPage((prev) => prev + 1);
         }
     };
 
     const prevPage = () => {
         if (currentPage > 1) {
-            setDirection(-1); // Definindo direção para es
-            setCurrentPage(currentPage - 1);
+            setDirection(-1);
+            setCurrentPage((prev) => prev - 1);
         }
     };
 
+    const goToPage = (page) => {
+        if (page === currentPage) return;
+        setDirection(page > currentPage ? 1 : -1);
+        setCurrentPage(page);
+    };
+
+    const handleKeyDown = (event) => {
+        if (event.key === "ArrowRight") nextPage();
+        if (event.key === "ArrowLeft") prevPage();
+    };
+
     const variants = {
-        enter: (direction) => ({
-            x: direction === 1 ? -200 : 200, 
+        enter: (dir) => ({
+            x: dir >= 0 ? 120 : -120,
             opacity: 0,
         }),
         center: {
             x: 0,
             opacity: 1,
         },
-        exit: (direction) => ({
-            x: direction === 1 ? 200 : -200, // Sai para a esquerda ou direita
+        exit: (dir) => ({
+            x: dir >= 0 ? -120 : 120,
             opacity: 0,
         }),
     };
 
-    return (
+    const activeProject = projects[currentPage - 1];
 
-        <div className="projects-wrapper">
+    return (
+        <div
+            className="projects-wrapper"
+            tabIndex={0}
+            onKeyDown={handleKeyDown}
+            aria-label="Seção de projetos"
+        >
             <AnimatedSection>
-                <h1 className="title-section-project">Projetos.</h1>
-                {projects.length > 0 ? (
-                    <div className="project-card">
-                        <AnimatePresence custom={direction} mode="wait">
-                        <motion.div
-                                key={currentPage}
-                                custom={direction}
-                                variants={variants}
-                                initial="enter"
-                                animate="center"
-                                exit="exit"
-                                transition={{ duration: 1 }}
-                            >
-                                <div className="project-container">
-                                    <div className="info-projects">
-                                        <p className="categoria-project">{projects[currentPage - 1].category}</p>
-                                        <h2 className="title-project">{projects[currentPage - 1].title}</h2>
-                                        <p className="tech-project">
-                                            {Array.isArray(projects[currentPage - 1].technologies) &&
-                                                projects[currentPage - 1].technologies.length > 0
-                                                ? projects[currentPage - 1].technologies.map(tech => (
-                                                    <span className="tech-item-project" key={tech._id}>
-                                                        {tech.name}
-                                                    </span>
-                                                ))
-                                                : "Tecnologia não disponível"}
-                                        </p>
-                                        <div>
-                                            <p className="descricao-projects">{projects[currentPage - 1].description}</p>
-                                            <div className="links-project">
-                                                <button>
-                                                    <a href={projects[currentPage - 1].demoURL} target="_blank" rel="noopener noreferrer">Ver Projeto</a>
-                                                </button>
-                                                <button>
-                                                    <a href={projects[currentPage - 1].repositoryURL} target="_blank" rel="noopener noreferrer">Ver Código</a>
-                                                </button>
+                <div className="projects-inner">
+                    <h1 className="title-section-project">Projetos.</h1>
+
+                    {isLoading && (
+                        <div className="project-card">
+                            <div className="container-carregando-project">
+                                <p className="texto-tech-status">Carregando projetos...</p>
+                                <div className="centralizar-spinner">
+                                    <div className="spinner"></div>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {!isLoading && error && (
+                        <div className="project-card">
+                            <div className="container-carregando-project">
+                                <p className="project-empty-text">{error}</p>
+                                <button
+                                    type="button"
+                                    className="project-retry-btn"
+                                    onClick={loadProjects}
+                                >
+                                    Tentar novamente
+                                </button>
+                            </div>
+                        </div>
+                    )}
+
+                    {!isLoading && !error && projects.length === 0 && (
+                        <div className="project-card">
+                            <div className="container-carregando-project">
+                                <p className="project-empty-text">
+                                    Nenhum projeto publicado ainda.
+                                </p>
+                            </div>
+                        </div>
+                    )}
+
+                    {!isLoading && !error && activeProject && (
+                        <>
+                            <div className="project-card">
+                                <AnimatePresence custom={direction} mode="wait">
+                                    <motion.div
+                                        key={activeProject._id || currentPage}
+                                        custom={direction}
+                                        variants={variants}
+                                        initial="enter"
+                                        animate="center"
+                                        exit="exit"
+                                        transition={{ duration: 0.4, ease: "easeOut" }}
+                                    >
+                                        <div className="project-container">
+                                            <div className="info-projects">
+                                                <p className="categoria-project">
+                                                    {activeProject.category}
+                                                </p>
+                                                <h2 className="title-project">
+                                                    {activeProject.title}
+                                                </h2>
+
+                                                <div className="tech-project">
+                                                    {Array.isArray(activeProject.technologies) &&
+                                                    activeProject.technologies.length > 0 ? (
+                                                        activeProject.technologies.map((tech, idx) => (
+                                                            <span
+                                                                className="tech-item-project"
+                                                                key={tech._id || tech.name || idx}
+                                                            >
+                                                                {typeof tech === "string"
+                                                                    ? tech
+                                                                    : tech.name}
+                                                            </span>
+                                                        ))
+                                                    ) : (
+                                                        <span className="tech-item-project">
+                                                            Tecnologia não informada
+                                                        </span>
+                                                    )}
+                                                </div>
+
+                                                <p className="descricao-projects">
+                                                    {activeProject.description}
+                                                </p>
+
+                                                <div className="links-project">
+                                                    {activeProject.demoURL && (
+                                                        <a
+                                                            className="project-link-btn primary"
+                                                            href={activeProject.demoURL}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                        >
+                                                            Ver Projeto
+                                                        </a>
+                                                    )}
+                                                    {activeProject.repositoryURL && (
+                                                        <a
+                                                            className="project-link-btn"
+                                                            href={activeProject.repositoryURL}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                        >
+                                                            Ver Código
+                                                        </a>
+                                                    )}
+                                                </div>
+                                            </div>
+
+                                            <div className="image-container-project">
+                                                <img
+                                                    src={activeProject.image}
+                                                    alt={`Prévia do projeto ${activeProject.title}`}
+                                                    loading="lazy"
+                                                />
                                             </div>
                                         </div>
-                                    </div>
-                                    <div className="image-container-project">
-                                        <img src={projects[currentPage - 1].image} alt={projects[currentPage - 1].title} />
-                                    </div>
-                                </div>
-                            </motion.div>
-                        </AnimatePresence>
-                    </div>
-                ) : (
-                    <div className="container-carregando-project">
-                        <p className="texto-tech">Carregando!</p>
-                        <div className="centralizar-spinner">
-                            <div className="spinner"></div>
-                        </div>
-                    </div>
-                )}
+                                    </motion.div>
+                                </AnimatePresence>
+                            </div>
 
-                {/* Controles de paginação */}
-                <div className="pagination-controls">
-                    <button onClick={prevPage} disabled={currentPage === 1}> Anterior</button>
-                    <span>{currentPage} de {projects.length}</span>
-                    <button onClick={nextPage} disabled={currentPage === projects.length}>Proxíma</button>
+                            <div className="pagination-controls">
+                                <button
+                                    type="button"
+                                    onClick={prevPage}
+                                    disabled={currentPage === 1}
+                                >
+                                    Anterior
+                                </button>
+                                <span className="pagination-indicator">
+                                    {currentPage} de {projects.length}
+                                </span>
+                                <button
+                                    type="button"
+                                    onClick={nextPage}
+                                    disabled={currentPage === projects.length}
+                                >
+                                    Próxima
+                                </button>
+                            </div>
+
+                            {projects.length > 1 && projects.length <= 12 && (
+                                <div className="pagination-dots" aria-label="Selecionar projeto">
+                                    {projects.map((proj, idx) => (
+                                        <button
+                                            key={proj._id || idx}
+                                            type="button"
+                                            className={`pagination-dot ${
+                                                currentPage === idx + 1 ? "active" : ""
+                                            }`}
+                                            onClick={() => goToPage(idx + 1)}
+                                            aria-label={`Ir para projeto ${idx + 1}: ${proj.title}`}
+                                        />
+                                    ))}
+                                </div>
+                            )}
+                        </>
+                    )}
                 </div>
             </AnimatedSection>
         </div>

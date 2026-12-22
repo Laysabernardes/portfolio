@@ -1,50 +1,85 @@
-import React from 'react';
-
+import React from "react";
+import { Link } from "react-router-dom";
 import { avatarSaudacao } from "../../../assets/images.js";
-
-import './Footer.css';
+import { PROFILE } from "../../../constants/portfolio.js";
+import "./Footer.css";
 
 const Footer = () => {
+    const currentYear = new Date().getFullYear();
+
     return (
         <footer className="footer">
             <div className="footer-content">
                 <div className="footer-nome">
-                    <p className='footer-titulo'>Laysa.</p>
-                    <p className='footer-despedida'>Obrigada por visitar meu portfólio! Fico feliz em tê-lo aqui!</p>
+                    <p className="footer-titulo">{PROFILE.shortName}</p>
+                    <p className="footer-despedida">
+                        Obrigada por visitar meu portfólio! Fico feliz em tê-lo aqui!
+                    </p>
                 </div>
+
                 <div className="footer-contato">
                     <h3>Contato</h3>
                     <ul>
                         <li>
-                            <a href="https://www.linkedin.com/in/laysabernardes/"
-                                target="_blank" rel="noopener noreferrer">
-                                <img src="https://skillicons.dev/icons?i=linkedin" alt="LinkedIn" />
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://github.com/laysabernardes" target="_blank"
-                                rel="noopener noreferrer">
-                                <img src="https://skillicons.dev/icons?i=github&theme=light" alt="GitHub" />
+                            <a
+                                href={PROFILE.linkedin}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="LinkedIn"
+                            >
+                                <img
+                                    src="https://skillicons.dev/icons?i=linkedin"
+                                    alt="LinkedIn"
+                                    loading="lazy"
+                                />
                             </a>
                         </li>
                         <li>
                             <a
-                                href="https://mail.google.com/mail/?view=cm&fs=1&to=laysabernardes.ads@gmail.com&su=Contato%20via%20Portfólio&body=Olá%20Laysa!"
+                                href={PROFILE.github}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                aria-label="GitHub"
                             >
-                                <img src="https://skillicons.dev/icons?i=gmail&theme=light" alt="Gmail" />
+                                <img
+                                    src="https://skillicons.dev/icons?i=github&theme=light"
+                                    alt="GitHub"
+                                    loading="lazy"
+                                />
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href={PROFILE.emailLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Gmail"
+                            >
+                                <img
+                                    src="https://skillicons.dev/icons?i=gmail&theme=light"
+                                    alt="Gmail"
+                                    loading="lazy"
+                                />
                             </a>
                         </li>
                     </ul>
                 </div>
 
                 <div className="footer-img">
-                    <img src={avatarSaudacao} alt="Imagem de Laysa" />
+                    <img src={avatarSaudacao} alt={`Avatar de ${PROFILE.name}`} />
                 </div>
             </div>
-            <hr />
-            <p className='footer-copy'>&copy; 2024 Laysa Bernardes. Todos os direitos reservados.</p>
+
+            <hr className="footer-divider" />
+
+            <div className="footer-bottom">
+                <p className="footer-copy">
+                    &copy; {currentYear} {PROFILE.name}. Todos os direitos reservados.
+                </p>
+                <Link to="/admin" className="footer-admin-link">
+                    Área Admin
+                </Link>
+            </div>
         </footer>
     );
 };

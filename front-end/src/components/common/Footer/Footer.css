@@ -1,5 +1,5 @@
 .footer {
-    padding: 20px;
+    padding: clamp(28px, 5vw, 48px) clamp(16px, 4vw, 32px) 24px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -8,173 +8,126 @@
 }
 
 .footer-content {
-    width: 70%;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
+    width: min(100%, 1040px);
+    margin: 0 auto 24px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 0.9fr;
+    gap: clamp(20px, 4vw, 40px);
     align-items: center;
-    flex-wrap: wrap;
 }
 
-.footer-nome,
-.footer-contato {
-    flex: 0 0 30%;
-    margin: 3% 5% 0% 0%;
+.footer-titulo {
+    font-size: clamp(2.1rem, 4vw, 3rem);
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+.footer-despedida {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    max-width: 340px;
+}
+
+.footer-contato h3 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-bottom: 14px;
 }
 
 .footer-contato ul {
-    display: flex; 
-    justify-content: left; 
-    padding: 0; 
-    list-style: none; 
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0;
+    list-style: none;
 }
 
-.footer-contato li {
-    margin: 0 10px 0 0; 
+.footer-contato a {
+    display: inline-flex;
+    transition: transform 0.2s ease;
+}
+
+.footer-contato a:hover {
+    transform: translateY(-3px);
+}
+
+.footer-contato img {
+    width: 44px;
+    height: 44px;
 }
 
 .footer-img {
-    flex: 0 0 30%;
-    margin: 0%;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-hr {
-    border: none;
-    border-top: 7px solid var(--footer-hr);
-    border-radius: 15px;
-    width: 80%;
-    margin: 0;
-}
-
-.footer-titulo {
-    font-size: 3rem;
-    font-weight: lighter;
-    text-align: start;
-}
-
-.footer-despedida {
-    font-size: 1rem;
-    margin-top: 4%;
-    padding-top: 5%;
-    width: 90%;
-    text-align: start;
-}
-
-.footer-contato h3 {
-    font-size: 1.5rem;
-    margin-bottom: 3%;
-    text-align: start;
-}
-
 .footer-img img {
-    max-width: 80%;
+    width: min(100%, 180px);
     height: auto;
 }
 
-.footer-copy {
-    font-size: 1rem;
-    text-align: center;
-    margin-top: 20px;
-    width: 100%;
+.footer-divider {
+    border: none;
+    border-top: 5px solid var(--footer-hr);
+    border-radius: 999px;
+    width: min(100%, 1040px);
+    margin: 0 auto;
 }
 
-@media screen and (max-width: 1024px) {
-    .footer-content {
-        width: 80%;
-    }
+.footer-bottom {
+    width: min(100%, 1040px);
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
 
-    .footer-nome,
-    .footer-contato {
-        flex: 0 0 25%;
-    }
+.footer-copy {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+}
 
-    .footer-img {
-        flex: 0 0 25%;
-    }
+.footer-admin-link {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    opacity: 0.72;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.footer-admin-link:hover {
+    opacity: 1;
+    border-color: var(--footer-hr);
 }
 
 @media screen and (max-width: 768px) {
     .footer-content {
-        width: 80%;
-    }
-
-    .footer-nome,
-    .footer-contato {
-        flex: 0 0 30%;
-    }
-
-    .footer-img {
-        flex: 0 0 30%;
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
     }
 
     .footer-despedida {
-        width: 100%;
-    }
-}
-
-@media screen and (max-width: 600px) {
-
-    .footer-nome,
-    .footer-contato {
-        flex: 0 0 40%;
-        text-align: center;
+        margin: 0 auto;
     }
 
-    .footer-img {
-        flex: 0 0 100%;
-        width: 30%;
-        display: flex;
-        justify-content: flex-end;
-        margin-top: 10px;
+    .footer-contato ul {
+        justify-content: center;
     }
 
     .footer-img img {
-        max-width: 30%;
-        height: auto;
+        width: 140px;
     }
 
-    .footer-titulo {
-        font-size: 2.5rem;
-    }
-
-    .footer-contato h3 {
-        font-size: 1.2rem;
-    }
-
-    .footer-copy {
-        margin-top: 10px;
-    }
-}
-
-@media screen and (max-width: 480px) {
-    .footer-content {
-        width: 90%;
-    }
-
-    .footer-nome,
-    .footer-contato {
-        flex: 0 0 80%;
+    .footer-bottom {
+        flex-direction: column;
         text-align: center;
-    }
-
-    .footer-titulo {
-        font-size: 2rem;
-    }
-
-    .footer-despedida {
-        font-size: 0.9rem;
-        width: 100%;
-        margin-bottom: 4%;
-    }
-
-    .footer-img img {
-        max-width: 60%;
-    }
-
-    .footer-copy {
-        font-size: 0.9rem;
     }
 }

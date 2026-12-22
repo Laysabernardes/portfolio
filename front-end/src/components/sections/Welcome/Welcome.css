@@ -1,138 +1,120 @@
 .parent-container {
-    position: fixed; 
-    top: 0;
-    left: 0;
-    width: 100vw; 
-    height: 100vh; 
+    min-height: 100vh;
+    width: 100%;
+    padding: clamp(16px, 4vw, 32px);
     display: flex;
-    justify-content: center; 
-    align-items: center; 
-    z-index: 999; 
-}
-.welcome-container {
-    width: 100vh; 
-    max-width: 1000px;
-    height: 50vh;
-    background-color: var(--welcome-fundo);
-    padding: 20px;
-    border-radius: 30px;
-    display: flex;
-    flex-direction: row; 
     justify-content: center;
     align-items: center;
-    box-shadow: 1px 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.welcome-container {
+    width: min(100%, 900px);
+    min-height: 380px;
+    background-color: var(--welcome-fundo);
+    padding: clamp(24px, 5vw, 48px);
+    border-radius: 30px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: clamp(20px, 4vw, 40px);
+    box-shadow: 0 12px 32px rgba(30, 0, 68, 0.25);
 }
 
 .welcome-text {
-    margin-top: 20px;
+    flex: 1 1 55%;
     display: flex;
     flex-direction: column;
-    align-items: flex-start; 
+    align-items: flex-start;
+    gap: 8px;
 }
 
 .welcome-text h1 {
-    font-size: 2.5rem;
+    font-size: clamp(1.75rem, 3.8vw, 2.7rem);
     color: var(--welcome-fonte);
+    line-height: 1.15;
 }
 
 .welcome-text h2 {
     font-weight: 700;
-    font-size: 2.5rem;
+    font-size: clamp(2rem, 4.2vw, 3rem);
     background: var(--welcome-destaque-fonte);
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
+    line-height: 1.15;
 }
 
 .welcome-text p {
-    margin-top: 5%;
-    font-size: 2rem;
+    margin-top: 8px;
+    font-size: clamp(1.2rem, 2.4vw, 1.85rem);
     color: var(--welcome-fonte);
 }
+
 .welcome-button {
-    margin-top: 15%; 
-    padding: 5% 35%; 
-    background:var(--welcome-button); 
-    color: var(--welcome-fonte); 
+    margin-top: 20px;
+    padding: 14px 44px;
+    background: var(--welcome-button);
+    color: var(--welcome-fonte);
     border: none;
-    border-radius: 15px; 
-    cursor: pointer; 
-    font-size: 1.2rem;
+    border-radius: 15px;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    letter-spacing: 1px;
+    font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    box-shadow: 0 6px 16px rgba(72, 5, 160, 0.3);
 }
 
 .welcome-button:hover {
     background: var(--welcome-button-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(72, 5, 160, 0.4);
+}
+
+.welcome-button:focus-visible {
+    outline: 3px solid var(--welcome-fonte);
+    outline-offset: 3px;
+}
+
+.welcome-avatar-wrapper {
+    flex: 1 1 45%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .avatar {
-    width: 59%;
+    width: min(100%, 360px);
     height: auto;
-    animation: float 3s ease-in-out infinite; 
+    animation: float 3s ease-in-out infinite;
 }
 
 @keyframes float {
-    0% { transform: translatey(0); }
-    50% { transform: translatey(-10px); }
-    100% { transform: translatey(0); }
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
 }
 
-@media screen and (max-width: 1024px) {
-    .avatar {
-        width: 55%;
-    }
-    .welcome-text h1, .welcome-text h2 {
-        font-size: 2.3rem;
-    }
-
-    .welcome-button{
-        font-size: 1rem;
-    }
-}
-
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 720px) {
     .welcome-container {
-        width: 70%;
-    }
-    .welcome-text h1, .welcome-text h2 {
-        font-size: 1.8rem;
-    }
-    .avatar {
-        width: 70%;
-    }
-}
-
-@media screen and (max-width: 600px) {
-    .welcome-container {
-        width: 60vh; 
-        max-width: 1000px;
-        height: 32vh;
-    }
-    .welcome-text h1, .welcome-text h2, .welcome-text p {
-        font-size: 1.5rem;
-    }
-    .welcome-button{
-        font-size: 0.8rem;
-    }
-    .avatar {
-        width: 65%;
-    }
-}
-
-@media screen and (max-width: 480px) {
-    .welcome-container {
-        width: 35vh; 
-        max-width: 1000px;
-        height: 17vh;
+        flex-direction: column-reverse;
+        text-align: center;
+        min-height: auto;
+        padding: 32px 24px;
     }
 
-    .welcome-text h1, .welcome-text h2, .welcome-text p {
-        font-size: 1.2rem;
+    .welcome-text {
+        align-items: center;
     }
+
     .welcome-button {
-        padding: 8px 25px;
-        margin-top: 18%;
+        width: 100%;
+        max-width: 260px;
     }
+
     .avatar {
-        width: 65%;
+        width: min(75%, 240px);
     }
 }
