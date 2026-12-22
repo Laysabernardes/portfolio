@@ -1,40 +1,33 @@
-import React, { useState, useEffect } from 'react';
-import './ThemeToggleButton.css';
+import React from "react";
+import "./ThemeToggleButton.css";
 import { sun, moon } from "../../assets/images.js";
+import { useTheme } from "../../context/ThemeContext";
 
-function ThemeToggleButton({ onThemeChange }) {
-    const [isDarkTheme, setIsDarkTheme] = useState(false);
+function ThemeToggleButton({ onThemeChange, id = "darkmode-toggle" }) {
+    const { isDarkTheme, toggleTheme } = useTheme();
 
-    useEffect(() => {
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme) {
-            setIsDarkTheme(savedTheme === 'dark');
-            document.body.classList.toggle('dark-theme', savedTheme === 'dark');
-            onThemeChange(savedTheme === 'dark'); // Envia o estado do tema ao Navbar
+    const handleChange = () => {
+        const nextState = !isDarkTheme;
+        toggleTheme();
+        if (typeof onThemeChange === "function") {
+            onThemeChange(nextState);
         }
-    }, [onThemeChange]);
-
-    const toggleTheme = () => {
-        const newTheme = !isDarkTheme ? 'dark' : 'light';
-        setIsDarkTheme(!isDarkTheme);
-        document.body.classList.toggle('dark-theme', newTheme === 'dark');
-        localStorage.setItem('theme', newTheme);
-        onThemeChange(newTheme === 'dark'); // Atualiza o estado do tema no Navbar
     };
 
     return (
         <div className="theme-toggle">
             <input
+                className="theme-toggle-input"
                 type="checkbox"
-                id="darkmode-toggle"
+                id={id}
                 checked={isDarkTheme}
-                onChange={toggleTheme} 
+                onChange={handleChange}
+                aria-label={isDarkTheme ? "Ativar tema claro" : "Ativar tema escuro"}
             />
-            <label htmlFor="darkmode-toggle">
-                <img src={sun} alt="Sun icon" className="sun" />
-                <img src={moon} alt="Moon icon" className="moon" />
+            <label className="theme-toggle-label" htmlFor={id}>
+                <img src={sun} alt="" aria-hidden="true" className="theme-toggle-icon sun" />
+                <img src={moon} alt="" aria-hidden="true" className="theme-toggle-icon moon" />
             </label>
-            <div className="background"></div>
         </div>
     );
 }

@@ -1,3 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Asul:wght@400;700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap');
+
 :root {
   /* Cores para o tema claro */
   --loader-fundo: #C7B0E1;
@@ -6,7 +9,7 @@
   --welcome-fundo: #9d85bb;
   --welcome-fonte: #f4f4f5;
   --welcome-destaque-fonte: linear-gradient(120deg, #4805a0, #a213e4);
-  --welcome-button:#8947ec;
+  --welcome-button: #8947ec;
   --welcome-button-hover: linear-gradient(90deg, #7f59b4, #9711d4);
 
   --fundo: #ddc0ff;
@@ -48,10 +51,10 @@
 
   --font-project-categoria: black;
   --fundo-project: #E9DEFF;
-  --sombra-project: 0px 10px 20px rgba(0, 0, 0, 0.2);
+  --sombra-project: 0px 10px 24px rgba(30, 0, 68, 0.16);
   --button-project-tech: #492875;
   --button-fonte-project-tech: white;
-  --font-project-descricao: black;
+  --font-project-descricao: #1f1433;
   --button-link-project: #8338EC;
   --button-link-project-hover: linear-gradient(90deg, #8338EC, #B923FF);
   --button-link-project-fonte: white;
@@ -60,29 +63,45 @@
   --btn-paginacao-project-fonte: white;
   --btn-paginacao-project-hover: linear-gradient(90deg, #6e00ff, #B923FF);
   --btn-paginacao-project-disabled: #afabab;
-  --btn-paginacao-project-fonte2: white;
+  --btn-paginacao-project-fonte2: #ffffff;
   --wrapper-project: #874CDD;
   --wrapper-project-fonte: rgb(52, 12, 90);
 
   --footer-fundo: #b58dbe;
-  --footer-fonte: black;
+  --footer-fonte: #1c102b;
   --footer-hr: #7c4c86;
+
+  /* Tokens do Painel Admin (derivados da paleta principal) */
+  --admin-surface: #f4eeff;
+  --admin-card: #ffffff;
+  --admin-card-alt: #ede3ff;
+  --admin-border: rgba(73, 40, 117, 0.18);
+  --admin-text: #1e0044;
+  --admin-text-muted: #5a4278;
+  --admin-accent: #7a34e0;
+  --admin-accent-hover: #5e20ba;
+  --admin-accent-soft: rgba(131, 56, 236, 0.12);
+  --admin-danger: #c92a2a;
+  --admin-danger-soft: rgba(201, 42, 42, 0.12);
+  --admin-success: #2b8a3e;
+  --admin-success-soft: rgba(43, 138, 62, 0.12);
+  --admin-shadow: 0 12px 30px rgba(30, 0, 68, 0.12);
 }
 
 .dark-theme {
   /* Cores para o tema escuro */
   --loader-fundo: #492875;
-  --loader-carregamento: #7c4c86;
+  --loader-carregamento: #b07ff9;
 
-  --fundo: #492875;
+  --fundo: #240b46;
 
   --background-color: #15022E;
-  --nav-menu: #692BC5;
+  --nav-menu: #2d0e59;
   --nav-menu2: black;
   --nav-destaque: #C7B0E1;
   --nav-barra: #d8860b;
 
-  --cor-fonte: #C7B0E1;
+  --cor-fonte: #E9DEFF;
 
   --botao-cor1: #3d0a71;
   --botao-cor2: #b17ef7;
@@ -90,12 +109,12 @@
   --presentation: #2E0E5B;
   --detalhe: #614b81;
   --fonte-presentation: white;
-  --destaque-fonte-presentation: linear-gradient(120deg, #530bb1, #cf0fff);
+  --destaque-fonte-presentation: linear-gradient(120deg, #9d5cff, #df5eff);
   --highlight-color: #8747e6;
 
   --tech: #763acf;
   --titulo-tech: #B07FF9;
-  --h2-tech: rgba(252, 252, 252, 0.6);
+  --h2-tech: rgba(252, 252, 252, 0.55);
   --btn-outro: #32145F;
   --btn-back: #4F07BA;
   --btn-front: #572C98;
@@ -106,7 +125,7 @@
 
   --font-project-categoria: #E9DEFF;
   --fundo-project: #330775;
-  --sombra-project: 0px 10px 20px rgba(148, 148, 148, 0.151);
+  --sombra-project: 0px 10px 24px rgba(0, 0, 0, 0.35);
   --button-project-tech: #d76ef1;
   --button-fonte-project-tech: #E9DEFF;
   --font-project-descricao: #E9DEFF;
@@ -114,34 +133,64 @@
   --button-link-project-hover: linear-gradient(90deg, #8338EC, #cf0fff);
   --button-link-project-fonte: white;
   --image-project: #8338EC;
-  --btn-paginacao-project: #5707be;
+  --btn-paginacao-project: #4e05ad;
   --btn-paginacao-project-fonte: white;
   --btn-paginacao-project-hover: linear-gradient(90deg, #8917e7, #2c0e5b);
-  --btn-paginacao-project-disabled: #afabab;
-  --btn-paginacao-project-fonte2: white;
+  --btn-paginacao-project-disabled: #6d5f82;
+  --btn-paginacao-project-fonte2: rgba(233, 222, 255, 0.95);
   --wrapper-project: #6738ad;
-  --wrapper-project-fonte: rgba(215, 197, 231, 0.932);
+  --wrapper-project-fonte: rgba(233, 222, 255, 0.93);
 
-  --footer-fundo: #705199;
-  --footer-fonte: white;
-  --footer-hr: rgb(134, 98, 141);
+  --footer-fundo: #3d2163;
+  --footer-fonte: #f3ecff;
+  --footer-hr: #8d68b5;
+
+  /* Tokens do Painel Admin (escuro) */
+  --admin-surface: #15022e;
+  --admin-card: #240c4a;
+  --admin-card-alt: #2f125e;
+  --admin-border: rgba(176, 127, 249, 0.24);
+  --admin-text: #f3ecff;
+  --admin-text-muted: #c7b0e1;
+  --admin-accent: #9c5cff;
+  --admin-accent-hover: #b482ff;
+  --admin-accent-soft: rgba(156, 92, 255, 0.2);
+  --admin-danger: #ff6b6b;
+  --admin-danger-soft: rgba(255, 107, 107, 0.16);
+  --admin-success: #69db7c;
+  --admin-success-soft: rgba(105, 219, 124, 0.16);
+  --admin-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Asul:wght@400;700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap');
-
-
+html,
 body {
   margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+body {
   font-family: 'Asul', 'Montserrat', 'Source Code Pro', 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background-color: var(--fundo);
+  color: var(--cor-fonte);
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: 'Source Code Pro', Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
