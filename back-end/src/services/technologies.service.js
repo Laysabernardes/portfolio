@@ -1,19 +1,16 @@
 import Technologies from "../models/Technologies.js";
 
 export const createService = (body) => Technologies.create(body);
-export const findAllService = () => Technologies.find();
-export const findByName = (name) => { return Technologies.find({ name: name }) }
-export const findByCategory = (category) => { return Technologies.find({ category: category }) };
-export const deleteService = (name) => { return Technologies.findOneAndDelete({ name: name }) };
-export const updateService = (id, name, icon, nivel, category) => {
-  return Technologies.findOneAndUpdate(
-    { _id: id },
-    {
-      name,
-      icon,
-      nivel,
-      category,
-    },
-    { new: true } // Retorna o documento atualizado
-  );
-};
+export const findAllService = () => Technologies.find().sort({ category: 1, name: 1 });
+export const findByName = (name) => Technologies.find({ name: name.toLowerCase() });
+export const findByCategory = (category) =>
+    Technologies.find({ category: category.toLowerCase() }).sort({ name: 1 });
+export const deleteService = (name) =>
+    Technologies.findOneAndDelete({ name: name.toLowerCase() });
+export const deleteByIdService = (id) => Technologies.findOneAndDelete({ _id: id });
+export const updateService = (id, dataToUpdate) =>
+    Technologies.findOneAndUpdate(
+        { _id: id },
+        { $set: dataToUpdate },
+        { new: true, runValidators: true }
+    );
