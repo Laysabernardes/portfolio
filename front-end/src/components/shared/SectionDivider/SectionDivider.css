@@ -1,0 +1,279 @@
+.sec-div {
+    position: relative;
+    width: 100%;
+    height: clamp(54px, 7vw, 84px);
+    line-height: 0;
+    overflow: visible;
+}
+
+.sec-div-metrics-about {
+    background: var(--fundo);
+}
+
+.sec-div-about-exp {
+    background: var(--band-statement);
+}
+
+.sec-div-static-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.sec-div-diagonal-accent {
+    stroke: var(--brand-accent);
+    opacity: 0.35;
+}
+
+.sec-div-arc-star {
+    width: 15px;
+    height: 15px;
+    left: 50%;
+    top: 34%;
+    transform: translate(-50%, -50%);
+    animation-delay: 0.6s;
+}
+
+.sec-div-hairline {
+    position: relative;
+    width: 100%;
+    height: 3px;
+    background: var(--brand-gradient);
+}
+
+.sec-div-hairline::after {
+    content: none;
+}
+
+.sec-div-starfield {
+    height: clamp(68px, 8vw, 96px);
+    background: var(--band-divider);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+}
+
+.sec-div-field-item {
+    position: absolute;
+    pointer-events: none;
+    opacity: var(--star-op, 0.35);
+    animation: secDivStarDrift 6.5s ease-in-out infinite;
+    transform-origin: center;
+}
+
+.sec-div-tone-a {
+    color: #f3ecff;
+}
+
+.sec-div-tone-b {
+    color: #d9a7ff;
+}
+
+.sec-div-tone-c {
+    color: #ffffff;
+}
+
+.dark-theme .sec-div-tone-a {
+    color: #e4c7ff;
+}
+
+.dark-theme .sec-div-tone-b {
+    color: #b07ff9;
+}
+
+.dark-theme .sec-div-tone-c {
+    color: #ffffff;
+}
+
+@keyframes secDivStarDrift {
+    0%, 100% {
+        opacity: var(--star-op, 0.3);
+        transform: translateY(0) scale(0.94) rotate(0deg);
+    }
+    50% {
+        opacity: calc(var(--star-op, 0.3) + 0.16);
+        transform: translateY(-4px) scale(1.08) rotate(14deg);
+    }
+}
+
+@media screen and (max-width: 640px) {
+    .sec-div-starfield .hide-mobile {
+        display: none;
+    }
+}
+
+.sec-div-proj-skills {
+    height: clamp(44px, 5vw, 64px);
+    background: var(--band-soft);
+}
+
+.sec-div-exp-proj {
+    height: clamp(44px, 5vw, 64px);
+    background: var(--fundo);
+}
+
+.sec-div-skills-edu {
+    height: clamp(48px, 6vw, 72px);
+    background: var(--fundo-alt);
+}
+
+.sec-div-edu-footer {
+    height: clamp(72px, 9vw, 104px);
+    background: var(--fundo);
+}
+
+.sec-div-fstar-a {
+    color: var(--brand-accent);
+}
+
+.sec-div-fstar-b {
+    color: var(--brand-bright);
+}
+
+.sec-div-fstar-c {
+    color: var(--brand-primary);
+}
+
+.dark-theme .sec-div-fstar-a {
+    color: #e4c7ff;
+}
+
+.dark-theme .sec-div-fstar-b {
+    color: #ffffff;
+}
+
+.dark-theme .sec-div-fstar-c {
+    color: #b07ff9;
+}
+
+.sec-div-footer-star {
+    animation-duration: 4.8s;
+}
+
+@media screen and (max-width: 640px) {
+    .sec-div-edu-footer .hide-mobile {
+        display: none;
+    }
+}
+
+.sec-div-clip {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.sec-div-svg {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -6%;
+    width: 112%;
+    height: 100%;
+    display: block;
+    will-change: transform;
+}
+
+.sec-div-drift-a {
+    animation: secDivDriftA 11s ease-in-out infinite;
+}
+
+.sec-div-drift-b {
+    animation: secDivDriftB 13s ease-in-out infinite;
+}
+
+@keyframes secDivDriftA {
+    0%, 100% { transform: translate3d(-1.5%, 0, 0); }
+    50% { transform: translate3d(1.5%, -2px, 0); }
+}
+
+@keyframes secDivDriftB {
+    0%, 100% { transform: translate3d(1.5%, 0, 0); }
+    50% { transform: translate3d(-1.5%, 2px, 0); }
+}
+
+.sec-div-fill-statement { fill: var(--band-statement); }
+.sec-div-fill-fundo { fill: var(--fundo); }
+.sec-div-fill-soft { fill: var(--band-soft); }
+.sec-div-fill-alt { fill: var(--fundo-alt); }
+.sec-div-fill-footer { fill: var(--band-footer); }
+.sec-div-fill-accent-soft {
+    fill: var(--brand-accent);
+    opacity: 0.14;
+}
+
+.dark-theme .sec-div-fill-accent-soft {
+    fill: var(--brand-primary);
+    opacity: 0.22;
+}
+
+/* Estrelas delicadas */
+.sec-div-star {
+    position: absolute;
+    color: var(--brand-accent);
+    pointer-events: none;
+    z-index: 2;
+    animation: secDivTwinkle 5.5s ease-in-out infinite;
+}
+
+.sec-div-about-exp .sec-div-star {
+    color: #e4d4ff;
+}
+
+.sec-div-edu-footer .sec-div-star {
+    color: var(--brand-bright);
+}
+
+.sec-div-s1 { width: 16px; height: 16px; top: 22%; left: 16%; animation-delay: 0.2s; }
+.sec-div-s2 { width: 12px; height: 12px; top: 12%; right: 20%; animation-delay: 2.1s; }
+.sec-div-s3 { width: 15px; height: 15px; top: 18%; left: 22%; animation-delay: 1.4s; }
+.sec-div-s4 { width: 11px; height: 11px; top: 26%; right: 15%; animation-delay: 3.3s; }
+.sec-div-s5 { width: 15px; height: 15px; top: 20%; left: 50%; transform: translateX(-50%); animation-delay: 0.9s; }
+.sec-div-s6 { width: 16px; height: 16px; top: 22%; right: 24%; animation-delay: 1.8s; }
+.sec-div-s7 { width: 11px; height: 11px; top: 12%; left: 26%; animation-delay: 3.8s; }
+
+/* Constelação minimalista (Projetos → Formação) */
+.sec-div-constellation {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 2;
+}
+
+.sec-div-constellation .sec-div-star {
+    position: static;
+}
+
+.sec-div-c-sm {
+    width: 11px;
+    height: 11px;
+    opacity: 0.72;
+}
+
+.sec-div-c-lg {
+    width: 18px;
+    height: 18px;
+}
+
+.sec-div-line {
+    width: clamp(36px, 8vw, 88px);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+}
+
+@keyframes secDivTwinkle {
+    0%, 100% {
+        opacity: 0.55;
+        transform: scale(0.92) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.14) rotate(12deg);
+    }
+}

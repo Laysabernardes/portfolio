@@ -45,6 +45,10 @@ const ProjectsSchema = new mongoose.Schema(
             trim: true,
             required: true,
         },
+        featured: {
+            type: Boolean,
+            default: false,
+        },
     },
     { timestamps: true }
 );

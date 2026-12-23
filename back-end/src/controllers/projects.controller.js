@@ -5,6 +5,7 @@ import {
     findByCategory,
     deleteService,
     updateService,
+    clearOtherFeaturedService,
 } from "../services/projects.service.js";
 
 export const create = async (req, res) => {
@@ -18,6 +19,7 @@ export const create = async (req, res) => {
             value,
             image,
             category,
+            featured,
         } = req.body;
 
         const hasValue = value !== undefined && value !== null && value !== "";
@@ -35,6 +37,11 @@ export const create = async (req, res) => {
             });
         }
 
+        const isFeatured = Boolean(featured);
+        if (isFeatured) {
+            await clearOtherFeaturedService();
+        }
+
         const project = await createService({
             title,
             description,
@@ -44,6 +51,7 @@ export const create = async (req, res) => {
             value: Number(value),
             image,
             category,
+            featured: isFeatured,
         });
 
         if (!project) {
@@ -117,6 +125,7 @@ export const updateProjects = async (req, res) => {
             value,
             image,
             category,
+            featured,
         } = req.body;
 
         const dataToUpdate = {};
@@ -130,11 +139,16 @@ export const updateProjects = async (req, res) => {
         }
         if (image !== undefined) dataToUpdate.image = image;
         if (category !== undefined) dataToUpdate.category = category;
+        if (featured !== undefined) dataToUpdate.featured = Boolean(featured);
 
         if (Object.keys(dataToUpdate).length === 0) {
             return res.status(400).send({
                 message: "Envie pelo menos um campo para a atualização.",
             });
+        }
+
+        if (dataToUpdate.featured === true) {
+            await clearOtherFeaturedService(req.params.id);
         }
 
         const updatedProjects = await updateService(req.params.id, dataToUpdate);

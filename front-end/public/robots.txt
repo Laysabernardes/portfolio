@@ -1,3 +1,8 @@
-# https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /portfolio/admin
+Disallow: /portfolio/admin/
+
+Sitemap: https://laysabernardes.github.io/portfolio/sitemap.xml

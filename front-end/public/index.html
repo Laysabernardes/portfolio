@@ -2,16 +2,118 @@
 <html lang="pt-br">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/icone.png" />
+    <link rel="icon" type="image/svg+xml" href="%PUBLIC_URL%/favicon-star.svg" />
+    <link rel="alternate icon" href="%PUBLIC_URL%/icone.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#684B93" />
+    <meta name="theme-color" content="#4c2e9c" />
+
+    <!-- SEO Principal -->
+    <title>Laysa Bernardes | Analista de Dados Jr &amp; Engenharia de Dados</title>
     <meta
       name="description"
-      content="Portfólio full-stack de Laysa Bernardes — projetos, tecnologias e contato."
+      content="Portfólio de Laysa Bernardes — Analista de Dados Jr com foco em SQL Server, T-SQL, Python, ETL, AWS S3 e Modelagem de Dados. Pós-graduanda em Engenharia de Dados pela PUC Minas."
     />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/icone.png" />
+    <meta
+      name="keywords"
+      content="Laysa Bernardes, Analista de Dados, Engenharia de Dados, SQL Server, T-SQL, Python, ETL, AWS S3, Data Science, Analytics, Portfólio, PUC Minas, IFSP"
+    />
+    <meta name="author" content="Laysa Bernardes" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://laysabernardes.github.io/portfolio/" />
+
+    <!-- Google Search Console: substitua o valor quando verificar o site -->
+    <!-- <meta name="google-site-verification" content="SEU_CODIGO_AQUI" /> -->
+
+    <!-- Open Graph (LinkedIn, WhatsApp, Facebook) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Laysa Bernardes | Dados &amp; Analytics" />
+    <meta property="og:title" content="Laysa Bernardes | Analista de Dados Jr &amp; Engenharia de Dados" />
+    <meta
+      property="og:description"
+      content="Projetos de Dados, SQL Server, Python, ETL e Análise Preditiva. Pós-graduanda em Engenharia de Dados pela PUC Minas."
+    />
+    <meta property="og:url" content="https://laysabernardes.github.io/portfolio/" />
+    <meta property="og:image" content="https://laysabernardes.github.io/portfolio/icone.png" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Laysa Bernardes | Dados &amp; Analytics" />
+    <meta
+      name="twitter:description"
+      content="Analista de Dados Jr | SQL Server, Python, ETL, AWS S3 &amp; Modelagem de Dados."
+    />
+    <meta name="twitter:image" content="https://laysabernardes.github.io/portfolio/icone.png" />
+
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/favicon-star.svg" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <title>Laysa Bernardes | Portfólio Full-Stack</title>
+
+    <!-- Dados Estruturados (Schema.org / Person) para o Google -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Laysa Bernardes",
+        "url": "https://laysabernardes.github.io/portfolio/",
+        "jobTitle": "Analista de Dados Jr",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Frenet"
+        },
+        "alumniOf": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "PUC Minas"
+          },
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Instituto Federal de São Paulo (IFSP)"
+          }
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Praia Grande",
+          "addressRegion": "SP",
+          "addressCountry": "BR"
+        },
+        "knowsAbout": [
+          "SQL Server",
+          "T-SQL",
+          "Python",
+          "ETL",
+          "Modelagem de Dados",
+          "AWS S3",
+          "Análise de Dados",
+          "Machine Learning",
+          "Pandas",
+          "Streamlit"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/laysabernardes/",
+          "https://github.com/laysabernardes"
+        ]
+      }
+    </script>
+
+    <!-- Restaura rotas SPA redirecionadas pelo 404.html no GitHub Pages -->
+    <script>
+      (function (l) {
+        if (l.search && l.search[1] === "/") {
+          var decoded = l.search
+            .slice(1)
+            .split("&")
+            .map(function (s) {
+              return s.replace(/~and~/g, "&");
+            })
+            .join("?");
+          window.history.replaceState(
+            null,
+            null,
+            l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      })(window.location);
+    </script>
   </head>
   <body>
     <noscript>Você precisa habilitar o JavaScript para visualizar este portfólio.</noscript>

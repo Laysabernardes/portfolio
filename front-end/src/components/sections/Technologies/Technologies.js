@@ -1,148 +1,186 @@
-import React, { useState, useEffect } from "react";
-import { getTechnologiesByCategory } from "../../../services/technologiesService";
-import { TECH_CATEGORIES } from "../../../constants/portfolio";
+import React, { useState, useEffect, useMemo } from "react";
+import { getTechnologies } from "../../../services/technologiesService";
+import { TECH_CATEGORIES, mapTechCategoryToV2 } from "../../../constants/portfolio";
+import { readCache, writeCache, CACHE_KEYS } from "../../../utils/cache";
+import { useContent } from "../../../context/ContentContext";
+import { renderEditorialTitle } from "../../../utils/formatTitle";
 import AnimatedSection from "../../shared/AnimatedSection.jsx";
 import "./Technologies.css";
 
 function Technologies() {
-    const [tecnologias, setTecnologias] = useState([]);
-    const [categoria, setCategoria] = useState("");
-    const [containerColor, setContainerColor] = useState("var(--container-icon)");
-    const [isLoading, setIsLoading] = useState(false);
+    const { content } = useContent();
+    const header = content.sectionHeaders?.skills || {};
+    const [technologies, setTechnologies] = useState(
+        () => readCache(CACHE_KEYS.technologies) || []
+    );
+    const [activeCategory, setActiveCategory] = useState("dados");
+    const [isLoading, setIsLoading] = useState(
+        () => (readCache(CACHE_KEYS.technologies) || []).length === 0
+    );
+    const [isSlow, setIsSlow] = useState(false);
     const [error, setError] = useState("");
 
     useEffect(() => {
-        if (!categoria) return undefined;
+        let mounted = true;
+        const slowTimer = setTimeout(() => {
+            if (mounted) setIsSlow(true);
+        }, 4000);
 
-        let isMounted = true;
-        const fetchTechnologies = async () => {
-            setIsLoading(true);
-            setError("");
+        const loadTechs = async () => {
             try {
-                const data = await getTechnologiesByCategory(categoria);
-                if (isMounted) {
-                    setTecnologias(data);
+                const data = await getTechnologies();
+                if (mounted && Array.isArray(data)) {
+                    setTechnologies(data);
+                    writeCache(CACHE_KEYS.technologies, data);
+                    setError("");
                 }
             } catch {
-                if (isMounted) {
-                    setTecnologias([]);
-                    setError("Não foi possível carregar as tecnologias agora.");
+                if (mounted && technologies.length === 0) {
+                    setError("Não foi possível carregar as competências no momento.");
                 }
             } finally {
-                if (isMounted) {
+                clearTimeout(slowTimer);
+                if (mounted) {
                     setIsLoading(false);
+                    setIsSlow(false);
                 }
             }
         };
-
-        fetchTechnologies();
+        loadTechs();
         return () => {
-            isMounted = false;
+            mounted = false;
+            clearTimeout(slowTimer);
         };
-    }, [categoria]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
-    const handleCategoriaClick = (novaCategoria, colorVar) => {
-        setCategoria(novaCategoria);
-        setContainerColor(`var(${colorVar})`);
-    };
+    const filteredTechs = useMemo(() => {
+        if (activeCategory === "all") return technologies;
+        return technologies.filter(
+            (tech) => mapTechCategoryToV2(tech.category) === activeCategory
+        );
+    }, [technologies, activeCategory]);
 
-    const handleResetClick = () => {
-        setCategoria("");
-        setTecnologias([]);
-        setError("");
-        setContainerColor("var(--container-icon)");
+    const getCategoryCount = (key) => {
+        if (key === "all") return technologies.length;
+        return technologies.filter((tech) => mapTechCategoryToV2(tech.category) === key)
+            .length;
     };
 
     return (
-        <AnimatedSection>
-            <div className="container-tech">
-                <div className="browser-bar-tech" aria-hidden="true">
-                    <div className="circle-tech"></div>
-                    <div className="circle-tech"></div>
-                    <div className="circle-tech"></div>
-                </div>
-                <div className="separator-line-tech"></div>
+        <div className="v2-section skills-band">
+            <div className="v2-container">
+                <AnimatedSection>
+                    <div className="v2-section-header v2-section-header-center">
+                        <span className="v2-eyebrow">
+                            {header.eyebrow || "Competências Técnicas"}
+                        </span>
+                        <h2 className="v2-section-title">
+                            {renderEditorialTitle(header.title || "Stack de Dados & Engenharia")}
+                        </h2>
+                        {header.subtitle && (
+                            <p className="v2-section-subtitle">{header.subtitle}</p>
+                        )}
+                    </div>
 
-                <h1 className="titulo-section-tech">Hard Skills</h1>
-
-                <div className="group-button" role="tablist" aria-label="Categorias de tecnologias">
-                    {categoria && (
+                    <div
+                        className="skills-tabs"
+                        role="tablist"
+                        aria-label="Categorias de tecnologias"
+                    >
+                        {TECH_CATEGORIES.map((cat) => (
+                            <button
+                                key={cat.key}
+                                type="button"
+                                role="tab"
+                                aria-selected={activeCategory === cat.key}
+                                className={`skills-tab ${
+                                    activeCategory === cat.key ? "active" : ""
+                                }`}
+                                onClick={() => setActiveCategory(cat.key)}
+                            >
+                                <span>{cat.label}</span>
+                                <span className="skills-tab-count">
+                                    {getCategoryCount(cat.key)}
+                                </span>
+                            </button>
+                        ))}
                         <button
                             type="button"
-                            className="btn-reset"
-                            onClick={handleResetClick}
-                        >
-                            Voltar
-                        </button>
-                    )}
-                    {TECH_CATEGORIES.map((cat) => (
-                        <button
-                            type="button"
-                            key={cat.key}
                             role="tab"
-                            aria-selected={categoria === cat.key}
-                            className={`button-tech ${cat.className} ${
-                                categoria === cat.key ? "is-active" : ""
-                            }`}
-                            onClick={() => handleCategoriaClick(cat.key, cat.colorVar)}
+                            aria-selected={activeCategory === "all"}
+                            className={`skills-tab ${activeCategory === "all" ? "active" : ""}`}
+                            onClick={() => setActiveCategory("all")}
                         >
-                            {cat.label}
+                            <span>Todas</span>
+                            <span className="skills-tab-count">{getCategoryCount("all")}</span>
                         </button>
-                    ))}
-                </div>
+                    </div>
 
-                <div className="container-icon" style={{ background: containerColor }}>
-                    {!categoria && (
-                        <div className="tech-intro">
-                            <p className="texto-tech">
-                                Essas são as linguagens, bibliotecas, frameworks e ferramentas com as quais tenho experiência, juntamente com meu nível de proficiência em cada uma delas. Clique em uma categoria para ver mais detalhes.
-                            </p>
-                            <h2 aria-hidden="true">Tech.</h2>
-                        </div>
-                    )}
-
-                    {categoria && isLoading && (
-                        <div className="container-carregando">
-                            <p className="texto-tech-status">Carregando tecnologias...</p>
-                            <div className="centralizar-spinner">
-                                <div className="spinner"></div>
+                    {isLoading && (
+                        <>
+                            {isSlow && (
+                                <p className="v2-coldstart-note">
+                                    Acordando o servidor de dados, só um instante...
+                                </p>
+                            )}
+                            <div className="skills-grid" aria-label="Carregando tecnologias">
+                                {Array.from({ length: 8 }).map((_, idx) => (
+                                    <div className="skill-card" key={idx} aria-hidden="true">
+                                        <div
+                                            className="v2-skeleton"
+                                            style={{ width: 44, height: 44, flexShrink: 0 }}
+                                        />
+                                        <div className="skill-meta" style={{ flex: 1 }}>
+                                            <div
+                                                className="v2-skeleton"
+                                                style={{ width: "70%", height: 14 }}
+                                            />
+                                            <div
+                                                className="v2-skeleton"
+                                                style={{ width: "45%", height: 10 }}
+                                            />
+                                        </div>
+                                    </div>
+                                ))}
                             </div>
+                        </>
+                    )}
+
+                    {!isLoading && error && (
+                        <div className="skills-state">
+                            <p>{error}</p>
                         </div>
                     )}
 
-                    {categoria && !isLoading && error && (
-                        <div className="container-carregando">
-                            <p className="texto-tech-status">{error}</p>
+                    {!isLoading && !error && filteredTechs.length === 0 && (
+                        <div className="skills-state">
+                            <p>Nenhuma tecnologia cadastrada nesta categoria.</p>
                         </div>
                     )}
 
-                    {categoria && !isLoading && !error && tecnologias.length === 0 && (
-                        <div className="container-carregando">
-                            <p className="texto-tech-status">
-                                Nenhuma tecnologia cadastrada nesta categoria ainda.
-                            </p>
-                        </div>
-                    )}
-
-                    {categoria && !isLoading && !error && tecnologias.length > 0 && (
-                        <div className="tech-grid">
-                            {tecnologias.map((tech) => (
-                                <div className="tech-item" key={tech._id || tech.name}>
-                                    <p className="tech-name">{tech.name}</p>
-                                    <img
-                                        className="tech-img"
-                                        src={tech.icon}
-                                        alt={tech.name}
-                                        loading="lazy"
-                                    />
-                                    <span className="tech-nivel">{tech.nivel}</span>
-                                </div>
+                    {!isLoading && !error && filteredTechs.length > 0 && (
+                        <div className="skills-grid">
+                            {filteredTechs.map((tech) => (
+                                <article className="skill-card" key={tech._id || tech.name}>
+                                    <div className="skill-icon-box">
+                                        <img
+                                            src={tech.icon}
+                                            alt={tech.name}
+                                            loading="lazy"
+                                        />
+                                    </div>
+                                    <div className="skill-meta">
+                                        <h3 className="skill-name">{tech.name}</h3>
+                                        <span className="skill-level">{tech.nivel}</span>
+                                    </div>
+                                </article>
                             ))}
                         </div>
                     )}
-                </div>
+                </AnimatedSection>
             </div>
-        </AnimatedSection>
+        </div>
     );
 }
 

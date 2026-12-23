@@ -1,200 +1,177 @@
-.container-tech {
-    width: min(92%, 1040px);
-    background-color: transparent;
-    border: 2px solid var(--tech);
-    padding: clamp(18px, 3vw, 24px) clamp(18px, 3vw, 24px) 0;
-    border-radius: 30px;
+.skills-band {
+    background-color: var(--fundo-alt);
+    background-image:
+        linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+.skills-band .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 8px 22px rgba(35, 16, 71, 0.06);
+}
+
+.dark-theme .skills-band {
+    background-color: #130529;
+    background-image:
+        linear-gradient(to right, rgba(199, 176, 225, 0.1) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(199, 176, 225, 0.1) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+.dark-theme .skills-band .skill-card {
+    background: rgba(35, 12, 71, 0.85);
+    border-color: rgba(199, 176, 225, 0.2);
+}
+
+.skills-band .skills-tab:not(.active) {
+    background: var(--surface);
+    border-color: var(--border-strong);
+}
+
+.skills-tabs {
     display: flex;
-    flex-direction: column;
-    margin: clamp(32px, 7vh, 72px) auto;
-    position: relative;
-    overflow: hidden;
-}
-
-.browser-bar-tech {
-    width: 100%;
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 8px;
-}
-
-.separator-line-tech {
-    width: calc(100% + (clamp(18px, 3vw, 24px) * 2));
-    height: 2px;
-    background-color: var(--tech);
-    margin: 16px calc(clamp(18px, 3vw, 24px) * -1) 20px;
-}
-
-.circle-tech {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background-color: var(--tech);
-}
-
-.titulo-section-tech {
-    font-family: "Source Code Pro", monospace;
-    font-size: clamp(2rem, 4.5vw, 3.3rem);
-    font-weight: 600;
-    letter-spacing: 1px;
-    margin: 8px 0 24px;
-    color: var(--titulo-tech);
-}
-
-.group-button {
-    display: flex;
-    justify-content: flex-end;
     flex-wrap: wrap;
-    width: 100%;
-    gap: 4px;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 28px;
 }
 
-.button-tech,
-.btn-reset {
-    border-radius: 15px 15px 0 0;
-    padding: 13px 26px;
-    border: none;
-    cursor: pointer;
+.skills-tab {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    font-family: 'Montserrat', sans-serif;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface);
+    color: var(--cor-fonte-muted);
+    font-size: 0.88rem;
     font-weight: 600;
-    font-size: 0.95rem;
-    color: var(--fonte-tech);
-    transition: background-color 0.2s ease, transform 0.2s ease;
+    cursor: pointer;
+    transition: all 0.2s ease;
 }
 
-.btn-outro { background-color: var(--btn-outro); }
-.btn-back { background-color: var(--btn-back); }
-.btn-front { background-color: var(--btn-front); }
-.btn-reset { background-color: var(--btn-reset); }
-
-.button-tech:hover,
-.btn-reset:hover {
-    background-color: var(--button-hover-color);
+.skills-tab:hover {
+    border-color: var(--brand-accent);
+    color: var(--cor-fonte);
 }
 
-.button-tech.is-active {
-    box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.75);
+.skills-tab.active {
+    background: var(--brand-gradient);
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(104, 75, 147, 0.28);
 }
 
-.container-icon {
-    position: relative;
+.skills-tab-count {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(135, 76, 221, 0.14);
+    color: inherit;
+}
+
+.skills-tab.active .skills-tab-count {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.skills-grid {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     justify-content: center;
-    width: calc(100% + (clamp(18px, 3vw, 24px) * 2));
-    margin-left: calc(clamp(18px, 3vw, 24px) * -1);
-    min-height: 250px;
-    padding: clamp(24px, 4vw, 40px);
-    color: var(--fonte-tech);
-    transition: background 0.3s ease;
+    gap: 14px;
 }
 
-.tech-intro {
-    position: relative;
-    padding-bottom: 36px;
-}
-
-.texto-tech {
-    font-family: 'Montserrat', 'Segoe UI', 'Roboto', sans-serif;
-    font-size: clamp(0.95rem, 1.5vw, 1.08rem);
-    line-height: 1.65;
-    max-width: 560px;
-    color: var(--fonte-presentation);
-}
-
-.texto-tech-status {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 1rem;
-    color: var(--fonte-presentation);
-    text-align: center;
-}
-
-.container-icon h2 {
-    position: absolute;
-    bottom: -16px;
-    right: 0;
-    font-size: clamp(2.8rem, 6vw, 4.8rem);
-    font-weight: 300;
-    color: transparent;
-    -webkit-text-stroke: 1.5px var(--h2-tech);
-    pointer-events: none;
-    user-select: none;
-}
-
-.tech-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-    gap: 20px;
-    width: 100%;
-}
-
-.tech-item {
+.skill-card {
+    flex: 1 1 240px;
+    max-width: 270px;
+    min-height: 78px;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    text-align: center;
-    gap: 10px;
-    padding: 14px 10px;
+    gap: 14px;
+    padding: 16px 18px;
     border-radius: 16px;
-    background: rgba(255, 255, 255, 0.08);
-    transition: transform 0.2s ease, background-color 0.2s ease;
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.tech-item:hover {
-    transform: translateY(-4px);
-    background: rgba(255, 255, 255, 0.14);
+.skill-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--brand-accent);
+    box-shadow: var(--shadow-md);
 }
 
-.tech-name {
-    font-size: 0.85rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    font-family: 'Montserrat', 'Segoe UI', 'Roboto', sans-serif;
-    color: var(--fonte-tech);
+.skill-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--surface-elevated);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px;
+    flex-shrink: 0;
 }
 
-.tech-img {
-    width: 56px;
-    height: 56px;
+.skill-icon-box img {
+    width: 100%;
+    height: 100%;
     object-fit: contain;
 }
 
-.tech-nivel {
-    font-size: 0.78rem;
-    font-family: 'Montserrat', 'Segoe UI', 'Roboto', sans-serif;
-    color: var(--fonte-tech);
-    background-color: var(--container-nivel);
-    border: 1px solid var(--border-nivel);
-    padding: 6px 12px;
-    border-radius: 999px;
-    white-space: nowrap;
+.skill-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    flex: 1;
 }
 
-@media screen and (max-width: 640px) {
-    .titulo-section-tech {
+.skill-name {
+    font-size: 0.94rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--cor-fonte);
+    text-transform: capitalize;
+    overflow-wrap: break-word;
+}
+
+.skill-level {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--brand-accent);
+    text-transform: capitalize;
+}
+
+.skills-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 180px;
+    border-radius: 20px;
+    background: var(--surface);
+    border: 1px dashed var(--border-subtle);
+    color: var(--cor-fonte-muted);
+    text-align: center;
+    padding: 24px;
+}
+
+@media screen and (max-width: 560px) {
+    .skill-card {
+        flex: 1 1 calc(50% - 10px);
+        max-width: 100%;
+        flex-direction: column;
         text-align: center;
-    }
-
-    .group-button {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-        gap: 4px;
-    }
-
-    .button-tech,
-    .btn-reset {
-        padding: 11px 10px;
-        font-size: 0.88rem;
-        border-radius: 10px 10px 0 0;
-    }
-
-    .tech-grid {
-        grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
-        gap: 14px;
+        padding: 16px 12px;
     }
 }

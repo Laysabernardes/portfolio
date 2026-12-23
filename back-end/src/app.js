@@ -5,6 +5,7 @@ import userRoute from "./routes/user.route.js";
 import authRoute from "./routes/auth.route.js";
 import technologiesRoute from "./routes/technologies.route.js";
 import projectsRoute from "./routes/projects.route.js";
+import contentRoute from "./routes/content.route.js";
 import swaggerRoute from "./routes/swagger.router.js";
 
 const app = express();
@@ -20,6 +21,7 @@ app.use("/user", userRoute);
 app.use("/auth", authRoute);
 app.use("/tec", technologiesRoute);
 app.use("/proj", projectsRoute);
+app.use("/content", contentRoute);
 app.use("/doc", swaggerRoute);
 
 app.use((_req, res) => {

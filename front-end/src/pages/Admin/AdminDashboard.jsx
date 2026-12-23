@@ -1,8 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
-import { useTheme } from "../../context/ThemeContext";
-import { logoLight, logoDark } from "../../assets/images";
+import { useContent } from "../../context/ContentContext";
 import ThemeToggleButton from "../../components/shared/ThemeToggleButton";
 import {
     getProjects,
@@ -16,26 +15,44 @@ import {
     updateTechnology,
     deleteTechnologyById,
 } from "../../services/technologiesService";
+import { updatePortfolioContent } from "../../services/contentService";
+import { writeCache, CACHE_KEYS } from "../../utils/cache";
 import { TECH_CATEGORIES } from "../../constants/portfolio";
 import ProjectFormModal from "./components/ProjectFormModal";
 import TechFormModal from "./components/TechFormModal";
 import ConfirmModal from "./components/ConfirmModal";
+import ContentProfileTab from "./components/ContentProfileTab";
+import ContentExperienceTab from "./components/ContentExperienceTab";
+import ContentEducationTab from "./components/ContentEducationTab";
+import SectionHeaderEditor from "./components/SectionHeaderEditor";
 import "./Admin.css";
 
 const AdminDashboard = () => {
     const { user, logout } = useAuth();
-    const { isDarkTheme } = useTheme();
+    const { content, refreshContent, applyContentUpdate } = useContent();
     const navigate = useNavigate();
 
     const [activeTab, setActiveTab] = useState("projects");
     const [projects, setProjects] = useState([]);
     const [technologies, setTechnologies] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
+    const [isSavingContent, setIsSavingContent] = useState(false);
     const [loadError, setLoadError] = useState("");
 
     const [projectSearch, setProjectSearch] = useState("");
     const [projectCategoryFilter, setProjectCategoryFilter] = useState("all");
     const [techCategoryFilter, setTechCategoryFilter] = useState("all");
+    const [projectsHeaderDraft, setProjectsHeaderDraft] = useState(
+        content.sectionHeaders?.projects || {}
+    );
+    const [skillsHeaderDraft, setSkillsHeaderDraft] = useState(
+        content.sectionHeaders?.skills || {}
+    );
+
+    useEffect(() => {
+        setProjectsHeaderDraft(content.sectionHeaders?.projects || {});
+        setSkillsHeaderDraft(content.sectionHeaders?.skills || {});
+    }, [content.sectionHeaders]);
 
     const [projectModalOpen, setProjectModalOpen] = useState(false);
     const [editingProject, setEditingProject] = useState(null);
@@ -71,9 +88,12 @@ const AdminDashboard = () => {
             const [projectsData, techsData] = await Promise.all([
                 getProjects(),
                 getTechnologies(),
+                refreshContent(),
             ]);
             setProjects(projectsData);
             setTechnologies(techsData);
+            writeCache(CACHE_KEYS.projects, projectsData);
+            writeCache(CACHE_KEYS.technologies, techsData);
         } catch (err) {
             setLoadError(
                 err.response?.data?.message ||
@@ -82,6 +102,14 @@ const AdminDashboard = () => {
         } finally {
             setIsLoading(false);
         }
+    }, [refreshContent]);
+
+    useEffect(() => {
+        const meta = document.querySelector('meta[name="robots"]');
+        if (meta) meta.setAttribute("content", "noindex, nofollow");
+        return () => {
+            if (meta) meta.setAttribute("content", "index, follow");
+        };
     }, []);
 
     useEffect(() => {
@@ -168,6 +196,39 @@ const AdminDashboard = () => {
         }
     };
 
+    const handleSaveContent = async (payload) => {
+        setIsSavingContent(true);
+        try {
+            const response = await updatePortfolioContent(payload);
+            if (response?.content) {
+                applyContentUpdate(response.content);
+            } else {
+                await refreshContent();
+            }
+            showToast(response?.message || "Conteúdo atualizado com sucesso!");
+        } catch (err) {
+            showToast(
+                err.response?.data?.message || "Erro ao salvar alterações do portfólio.",
+                "error"
+            );
+        } finally {
+            setIsSavingContent(false);
+        }
+    };
+
+    const handleSetFeatured = async (proj) => {
+        try {
+            await updateProject(proj._id, { featured: true });
+            showToast(`"${proj.title}" definido como projeto em destaque!`);
+            await fetchData();
+        } catch (err) {
+            showToast(
+                err.response?.data?.message || "Erro ao definir destaque.",
+                "error"
+            );
+        }
+    };
+
     const requestDeleteProject = (proj) => {
         setConfirmState({ open: true, type: "project", item: proj, isDeleting: false });
     };
@@ -205,11 +266,21 @@ const AdminDashboard = () => {
             <header className="admin-header">
                 <div className="admin-header-inner">
                     <div className="admin-brand">
-                        <img
-                            src={isDarkTheme ? logoDark : logoLight}
-                            alt="Logo LB"
-                            className="admin-brand-logo"
-                        />
+                        <Link to="/" className="admin-star-brand admin-star-brand-sm">
+                            <svg
+                                className="admin-star-icon"
+                                viewBox="0 0 32 32"
+                                fill="none"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M16 2L18.8 13.2L30 16L18.8 18.8L16 30L13.2 18.8L2 16L13.2 13.2L16 2Z"
+                                    fill="currentColor"
+                                />
+                            </svg>
+                            <span>Laysa</span>
+                        </Link>
+                        <span className="admin-brand-divider" aria-hidden="true" />
                         <div>
                             <h1 className="admin-brand-title">Painel Admin</h1>
                             <p className="admin-brand-subtitle">
@@ -232,6 +303,7 @@ const AdminDashboard = () => {
                         </button>
                     </div>
                 </div>
+                <div className="admin-header-accent" aria-hidden="true" />
             </header>
 
             <main className="admin-main">
@@ -241,8 +313,10 @@ const AdminDashboard = () => {
                         <strong className="admin-stat-value">{projects.length}</strong>
                     </div>
                     <div className="admin-stat-card">
-                        <span className="admin-stat-label">Categorias</span>
-                        <strong className="admin-stat-value">{projectCategories.length}</strong>
+                        <span className="admin-stat-label">Experiências</span>
+                        <strong className="admin-stat-value">
+                            {(content.experiences || []).length}
+                        </strong>
                     </div>
                     <div className="admin-stat-card">
                         <span className="admin-stat-label">Tecnologias</span>
@@ -251,7 +325,7 @@ const AdminDashboard = () => {
                 </section>
 
                 <div className="admin-tabs-bar">
-                    <div className="admin-tabs" role="tablist">
+                    <div className="admin-tabs admin-tabs-scroll" role="tablist">
                         <button
                             type="button"
                             role="tab"
@@ -272,23 +346,52 @@ const AdminDashboard = () => {
                         >
                             Tecnologias ({technologies.length})
                         </button>
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected={activeTab === "profile"}
+                            className={`admin-tab ${activeTab === "profile" ? "active" : ""}`}
+                            onClick={() => setActiveTab("profile")}
+                        >
+                            Perfil &amp; Sobre
+                        </button>
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected={activeTab === "experience"}
+                            className={`admin-tab ${activeTab === "experience" ? "active" : ""}`}
+                            onClick={() => setActiveTab("experience")}
+                        >
+                            Experiência
+                        </button>
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected={activeTab === "education"}
+                            className={`admin-tab ${activeTab === "education" ? "active" : ""}`}
+                            onClick={() => setActiveTab("education")}
+                        >
+                            Formação &amp; Mais
+                        </button>
                     </div>
 
-                    <button
-                        type="button"
-                        className="admin-btn admin-btn-primary"
-                        onClick={() => {
-                            if (activeTab === "projects") {
-                                setEditingProject(null);
-                                setProjectModalOpen(true);
-                            } else {
-                                setEditingTech(null);
-                                setTechModalOpen(true);
-                            }
-                        }}
-                    >
-                        {activeTab === "projects" ? "+ Novo Projeto" : "+ Nova Tecnologia"}
-                    </button>
+                    {(activeTab === "projects" || activeTab === "technologies") && (
+                        <button
+                            type="button"
+                            className="admin-btn admin-btn-primary"
+                            onClick={() => {
+                                if (activeTab === "projects") {
+                                    setEditingProject(null);
+                                    setProjectModalOpen(true);
+                                } else {
+                                    setEditingTech(null);
+                                    setTechModalOpen(true);
+                                }
+                            }}
+                        >
+                            {activeTab === "projects" ? "+ Novo Projeto" : "+ Nova Tecnologia"}
+                        </button>
+                    )}
                 </div>
 
                 {loadError && (
@@ -309,8 +412,51 @@ const AdminDashboard = () => {
                         <div className="spinner"></div>
                         <p>Carregando dados do portfólio...</p>
                     </div>
+                ) : activeTab === "profile" ? (
+                    <ContentProfileTab
+                        content={content}
+                        isSaving={isSavingContent}
+                        onSave={handleSaveContent}
+                    />
+                ) : activeTab === "experience" ? (
+                    <ContentExperienceTab
+                        content={content}
+                        isSaving={isSavingContent}
+                        onSave={handleSaveContent}
+                    />
+                ) : activeTab === "education" ? (
+                    <ContentEducationTab
+                        content={content}
+                        isSaving={isSavingContent}
+                        onSave={handleSaveContent}
+                    />
                 ) : activeTab === "projects" ? (
-                    <section aria-label="Gerenciamento de projetos">
+                    <section aria-label="Gerenciamento de projetos" className="admin-cms-stack">
+                        <SectionHeaderEditor
+                            sectionTitle="Cabeçalho da seção Projetos"
+                            description="Edite o rótulo (ex: Portfólio), título e subtítulo exibidos no portfólio."
+                            value={projectsHeaderDraft}
+                            onChange={setProjectsHeaderDraft}
+                            onSaveButton={
+                                <button
+                                    type="button"
+                                    className="admin-btn admin-btn-sm admin-btn-primary"
+                                    disabled={isSavingContent}
+                                    onClick={() =>
+                                        handleSaveContent({
+                                            sectionHeaders: {
+                                                ...(content.sectionHeaders || {}),
+                                                projects: projectsHeaderDraft,
+                                            },
+                                        })
+                                    }
+                                >
+                                    {isSavingContent ? "Salvando..." : "Salvar Cabeçalho"}
+                                </button>
+                            }
+                        />
+
+                        <div>
                         <div className="admin-filters">
                             <input
                                 type="search"
@@ -364,6 +510,11 @@ const AdminDashboard = () => {
                                                 alt={`Prévia de ${proj.title}`}
                                                 loading="lazy"
                                             />
+                                            {proj.featured && (
+                                                <span className="admin-featured-badge">
+                                                    ★ Destaque
+                                                </span>
+                                            )}
                                             <span className="admin-order-badge">
                                                 #{proj.value ?? 0}
                                             </span>
@@ -421,6 +572,16 @@ const AdminDashboard = () => {
                                                 )}
                                             </div>
                                             <div className="admin-card-actions">
+                                                {!proj.featured && (
+                                                    <button
+                                                        type="button"
+                                                        className="admin-btn admin-btn-sm admin-btn-ghost"
+                                                        onClick={() => handleSetFeatured(proj)}
+                                                        title="Definir como projeto em destaque"
+                                                    >
+                                                        ★ Destacar
+                                                    </button>
+                                                )}
                                                 <button
                                                     type="button"
                                                     className="admin-btn admin-btn-sm admin-btn-ghost"
@@ -444,9 +605,35 @@ const AdminDashboard = () => {
                                 ))}
                             </div>
                         )}
+                        </div>
                     </section>
                 ) : (
-                    <section aria-label="Gerenciamento de tecnologias">
+                    <section aria-label="Gerenciamento de tecnologias" className="admin-cms-stack">
+                        <SectionHeaderEditor
+                            sectionTitle="Cabeçalho da seção Stack / Competências"
+                            description="Edite o rótulo (ex: Competências Técnicas), título e subtítulo exibidos no portfólio."
+                            value={skillsHeaderDraft}
+                            onChange={setSkillsHeaderDraft}
+                            onSaveButton={
+                                <button
+                                    type="button"
+                                    className="admin-btn admin-btn-sm admin-btn-primary"
+                                    disabled={isSavingContent}
+                                    onClick={() =>
+                                        handleSaveContent({
+                                            sectionHeaders: {
+                                                ...(content.sectionHeaders || {}),
+                                                skills: skillsHeaderDraft,
+                                            },
+                                        })
+                                    }
+                                >
+                                    {isSavingContent ? "Salvando..." : "Salvar Cabeçalho"}
+                                </button>
+                            }
+                        />
+
+                        <div>
                         <div className="admin-filters">
                             <select
                                 className="admin-filter-select"
@@ -507,6 +694,7 @@ const AdminDashboard = () => {
                                 ))}
                             </div>
                         )}
+                        </div>
                     </section>
                 )}
             </main>

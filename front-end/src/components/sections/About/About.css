@@ -1,0 +1,101 @@
+.statement-band {
+    background: var(--band-statement);
+    color: #ffffff;
+    padding: clamp(64px, 9vw, 108px) clamp(18px, 4vw, 32px);
+}
+
+.statement-header {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto clamp(36px, 5vw, 56px);
+}
+
+.statement-eyebrow {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #e4d4ff;
+    margin-bottom: 14px;
+}
+
+.statement-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.4vw, 3.2rem);
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    color: #ffffff;
+    margin-bottom: 18px;
+}
+
+.statement-summary {
+    font-size: clamp(0.98rem, 1.5vw, 1.1rem);
+    line-height: 1.75;
+    color: rgba(247, 242, 255, 0.88);
+}
+
+.pillar-blocks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+}
+
+.pillar-block {
+    border-radius: 22px;
+    padding: 30px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 240px;
+    box-shadow: 0 12px 28px rgba(15, 2, 34, 0.22);
+    transition: transform 0.22s ease;
+}
+
+.pillar-block:hover {
+    transform: translateY(-6px);
+}
+
+.pillar-block-1 {
+    background: var(--pillar-1);
+    color: #ffffff;
+}
+
+.pillar-block-2 {
+    background: var(--pillar-2);
+    color: #ffffff;
+}
+
+.pillar-block-3 {
+    background: var(--pillar-3);
+    color: #ffffff;
+}
+
+.pillar-block-4 {
+    background: var(--pillar-4);
+    color: #231047;
+}
+
+.pillar-block-code {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    opacity: 0.82;
+}
+
+.pillar-block-title {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.pillar-block-desc {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    opacity: 0.92;
+}
