@@ -1,4 +1,5 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
+import api from "./services/api";
 import App from "./App";
 
 jest.mock("./services/api", () => ({
@@ -6,10 +7,10 @@ jest.mock("./services/api", () => ({
     TOKEN_STORAGE_KEY: "portfolio_admin_token",
     USER_STORAGE_KEY: "portfolio_admin_user",
     default: {
-        get: jest.fn(() => Promise.resolve({ data: [] })),
-        post: jest.fn(() => Promise.resolve({ data: {} })),
-        patch: jest.fn(() => Promise.resolve({ data: {} })),
-        delete: jest.fn(() => Promise.resolve({ data: {} })),
+        get: jest.fn(),
+        post: jest.fn(),
+        patch: jest.fn(),
+        delete: jest.fn(),
     },
 }));
 
@@ -18,6 +19,7 @@ const originalPublicUrl = process.env.PUBLIC_URL;
 beforeEach(() => {
     localStorage.clear();
     process.env.PUBLIC_URL = "/portfolio";
+    api.get.mockResolvedValue({ data: [] });
 });
 
 afterEach(() => {
@@ -25,10 +27,15 @@ afterEach(() => {
     window.history.pushState({}, "", "/");
 });
 
-test("renderiza o loader inicial do portfólio na raiz", () => {
+test("renderiza o hero profissional de Dados & Analytics na raiz", async () => {
     window.history.pushState({}, "", "/");
     render(<App />);
-    expect(document.querySelector(".loader-container")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /laysa bernardes/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /experiência profissional/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /stack de dados/i })).toBeInTheDocument();
+    await waitFor(() =>
+        expect(screen.getByText(/nenhum projeto publicado ainda/i)).toBeInTheDocument()
+    );
 });
 
 test("renderiza a tela de login em /admin/login mesmo com PUBLIC_URL=/portfolio", () => {
@@ -49,4 +56,10 @@ test("renderiza a tela de login em /portfolio/admin/login", () => {
     window.history.pushState({}, "", "/portfolio/admin/login");
     render(<App />);
     expect(screen.getByRole("heading", { name: /painel admin/i })).toBeInTheDocument();
+});
+
+test("renderiza a página 404 para rotas inexistentes", () => {
+    window.history.pushState({}, "", "/rota-que-nao-existe");
+    render(<App />);
+    expect(screen.getByRole("heading", { name: /ops! página não encontrada/i })).toBeInTheDocument();
 });
