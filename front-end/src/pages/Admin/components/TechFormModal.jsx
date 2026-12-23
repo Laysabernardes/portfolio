@@ -5,7 +5,7 @@ const INITIAL_STATE = {
     name: "",
     icon: "",
     nivel: "Intermediário",
-    category: "front-end",
+    category: "dados",
 };
 
 const TechFormModal = ({ isOpen, technology, isSaving = false, onClose, onSave }) => {
@@ -23,7 +23,7 @@ const TechFormModal = ({ isOpen, technology, isSaving = false, onClose, onSave }
                 name: technology.name || "",
                 icon: technology.icon || "",
                 nivel: technology.nivel || "Intermediário",
-                category: (technology.category || "front-end").toLowerCase(),
+                category: (technology.category || "dados").toLowerCase(),
             });
         } else {
             setForm(INITIAL_STATE);
@@ -114,6 +114,18 @@ const TechFormModal = ({ isOpen, technology, isSaving = false, onClose, onSave }
                                             {cat.label}
                                         </option>
                                     ))}
+                                    {technology &&
+                                        !TECH_CATEGORIES.some(
+                                            (c) =>
+                                                c.key ===
+                                                (technology.category || "").toLowerCase()
+                                        ) && (
+                                            <option
+                                                value={(technology.category || "").toLowerCase()}
+                                            >
+                                                {technology.category}
+                                            </option>
+                                        )}
                                 </select>
                             </div>
 

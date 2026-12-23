@@ -549,6 +549,15 @@
     box-shadow: 0 0 0 3px var(--admin-accent-soft);
 }
 
+.admin-field input[type="range"] {
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    accent-color: var(--admin-accent);
+    cursor: pointer;
+}
+
 .admin-password-wrapper {
     position: relative;
     display: flex;
@@ -887,5 +896,394 @@
         right: 16px;
         bottom: 16px;
         text-align: center;
+    }
+}
+
+/* ---------- CMS FULL-EDIT TABS ---------- */
+.admin-tabs-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+    flex-wrap: nowrap;
+}
+
+.admin-tab {
+    white-space: nowrap;
+}
+
+.admin-cms-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.admin-cms-card {
+    background: var(--admin-card);
+    border: 1px solid var(--admin-border);
+    border-radius: 20px;
+    padding: clamp(18px, 3vw, 26px);
+    box-shadow: 0 6px 20px rgba(30, 0, 68, 0.05);
+}
+
+.admin-cms-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--admin-border);
+}
+
+.admin-cms-card-head h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--admin-text);
+    margin-bottom: 4px;
+}
+
+.admin-cms-card-head p {
+    font-size: 0.85rem;
+    color: var(--admin-text-muted);
+}
+
+.admin-repeat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.admin-repeat-row {
+    display: grid;
+    grid-template-columns: 0.8fr 1.4fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 12px;
+    border-radius: 14px;
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-border);
+}
+
+.admin-repeat-row input {
+    width: 100%;
+    background: var(--admin-card);
+    color: var(--admin-text);
+    border: 1px solid var(--admin-border);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.admin-repeat-row input:focus {
+    border-color: var(--admin-accent);
+    box-shadow: 0 0 0 3px var(--admin-accent-soft);
+}
+
+.admin-inline-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.admin-repeat-block {
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-border);
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.admin-block-footer {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--admin-border);
+}
+
+.admin-save-bar {
+    position: sticky;
+    bottom: 16px;
+    z-index: 50;
+    background: var(--admin-card);
+    border: 1px solid var(--admin-border);
+    border-radius: 16px;
+    padding: 14px 20px;
+    box-shadow: var(--admin-shadow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.88rem;
+    color: var(--admin-text-muted);
+}
+
+@media screen and (max-width: 720px) {
+    .admin-repeat-row {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-inline-actions {
+        justify-content: flex-end;
+    }
+
+    .admin-save-bar {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+}
+
+/* ---------- DESTAQUE DE PROJETO ---------- */
+.admin-featured-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--admin-accent);
+    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(30, 0, 68, 0.25);
+}
+
+.admin-checkbox-card {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-border);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.admin-checkbox-card:hover {
+    border-color: var(--admin-accent);
+}
+
+.admin-checkbox-card input[type="checkbox"] {
+    width: 18px !important;
+    height: 18px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    accent-color: var(--admin-accent);
+    cursor: pointer;
+}
+
+.admin-checkbox-card div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.admin-checkbox-card strong {
+    font-size: 0.9rem;
+    color: var(--admin-text);
+}
+
+.admin-checkbox-card span {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--admin-text-muted);
+}
+
+/* ---------- ALINHAMENTO VISUAL v2.0 (EDITORIAL + ROXO + XADREZ) ---------- */
+.admin-page {
+    background-color: var(--fundo);
+    background-image:
+        linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+    background-size: 40px 40px;
+    font-family: var(--font-sans);
+}
+
+.dark-theme .admin-page {
+    background-color: #130529;
+    background-image:
+        linear-gradient(to right, rgba(199, 176, 225, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(199, 176, 225, 0.08) 1px, transparent 1px);
+}
+
+.admin-login-page {
+    position: relative;
+    overflow: hidden;
+    background: var(--band-hero);
+    font-family: var(--font-sans);
+}
+
+.admin-login-aurora {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.admin-aurora-blob {
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(60px);
+    opacity: 0.36;
+}
+
+.dark-theme .admin-aurora-blob {
+    opacity: 0.48;
+}
+
+.admin-aurora-1 {
+    width: 360px;
+    height: 210px;
+    top: 8%;
+    right: 6%;
+    background: linear-gradient(120deg, #9b5de5, #c77dff, #6b3ec7);
+}
+
+.admin-aurora-2 {
+    width: 320px;
+    height: 190px;
+    bottom: 10%;
+    left: 6%;
+    background: linear-gradient(120deg, #6b3ec7, #5ce1e6, #9d4edd);
+    opacity: 0.22;
+}
+
+.admin-login-topbar,
+.admin-login-card {
+    position: relative;
+    z-index: 1;
+}
+
+.admin-card-accent-bar,
+.admin-header-accent {
+    width: 100%;
+    height: 3px;
+    background: var(--brand-gradient);
+}
+
+.admin-header {
+    background: var(--background-color);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: none;
+}
+
+.admin-star-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: -0.02em;
+    color: var(--cor-fonte);
+    margin-bottom: 10px;
+}
+
+.admin-star-brand-sm {
+    margin-bottom: 0;
+    font-size: 1.35rem;
+}
+
+.admin-star-icon {
+    width: 24px;
+    height: 24px;
+    color: var(--brand-accent);
+    transition: transform 0.35s ease;
+}
+
+.admin-star-brand:hover .admin-star-icon {
+    transform: rotate(25deg) scale(1.1);
+}
+
+.admin-brand-divider {
+    width: 1px;
+    height: 32px;
+    background: var(--border-strong);
+}
+
+.admin-login-brand h1,
+.admin-brand-title,
+.admin-project-title,
+.admin-cms-card-head h2,
+.admin-modal-header h2 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+}
+
+.admin-login-brand h1 {
+    font-size: 2rem;
+    font-style: italic;
+}
+
+.admin-stat-value {
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 3.2vw, 2.35rem);
+    background: var(--brand-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.admin-stat-label,
+.admin-category-pill,
+.admin-order-badge,
+.admin-mini-badge {
+    font-family: var(--font-mono);
+}
+
+.admin-btn {
+    border-radius: 999px;
+}
+
+.admin-btn-primary {
+    background: var(--brand-cta);
+    box-shadow: 0 8px 20px rgba(59, 31, 130, 0.24);
+}
+
+.admin-btn-primary:not(:disabled):hover {
+    background: var(--brand-cta-hover);
+}
+
+.admin-tabs {
+    border-radius: 999px;
+    padding: 5px;
+}
+
+.admin-tab {
+    border-radius: 999px;
+}
+
+.admin-tab.active {
+    background: var(--brand-cta);
+    color: #ffffff;
+}
+
+.admin-stat-card,
+.admin-project-card,
+.admin-tech-card,
+.admin-cms-card,
+.admin-login-card,
+.admin-modal {
+    border-color: var(--border-subtle);
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-project-card:hover {
+    border-color: var(--brand-accent);
+    box-shadow: var(--shadow-md);
+}
+
+@media screen and (max-width: 520px) {
+    .admin-brand-divider {
+        display: none;
     }
 }

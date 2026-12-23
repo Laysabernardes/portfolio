@@ -3,7 +3,7 @@ import { PROJECT_CATEGORIES } from "../../../constants/portfolio";
 
 const INITIAL_STATE = {
     title: "",
-    category: "full-stack",
+    category: "data science",
     customCategory: "",
     value: 1,
     description: "",
@@ -11,6 +11,7 @@ const INITIAL_STATE = {
     demoURL: "",
     image: "",
     technologies: [],
+    featured: false,
 };
 
 const ProjectFormModal = ({
@@ -49,6 +50,7 @@ const ProjectFormModal = ({
                 demoURL: project.demoURL || "",
                 image: project.image || "",
                 technologies: techIds,
+                featured: Boolean(project.featured),
             });
         } else {
             setForm(INITIAL_STATE);
@@ -130,6 +132,7 @@ const ProjectFormModal = ({
             demoURL: form.demoURL.trim(),
             image: form.image.trim(),
             technologies: form.technologies,
+            featured: Boolean(form.featured),
         });
     };
 
@@ -278,6 +281,29 @@ const ProjectFormModal = ({
                                         )}
                                     </div>
                                 )}
+                            </div>
+
+                            <div className="admin-field admin-field-span-2">
+                                <label className="admin-checkbox-card" htmlFor="proj-featured">
+                                    <input
+                                        id="proj-featured"
+                                        type="checkbox"
+                                        checked={Boolean(form.featured)}
+                                        onChange={(e) =>
+                                            setForm((prev) => ({
+                                                ...prev,
+                                                featured: e.target.checked,
+                                            }))
+                                        }
+                                    />
+                                    <div>
+                                        <strong>★ Definir como projeto em destaque</strong>
+                                        <span>
+                                            Será exibido no card principal no topo da seção
+                                            Projetos (substitui o destaque anterior).
+                                        </span>
+                                    </div>
+                                </label>
                             </div>
 
                             <div className="admin-field admin-field-span-2">

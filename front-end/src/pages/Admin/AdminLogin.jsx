@@ -1,14 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
-import { useTheme } from "../../context/ThemeContext";
-import { logoLight, logoDark } from "../../assets/images";
 import ThemeToggleButton from "../../components/shared/ThemeToggleButton";
 import "./Admin.css";
 
 const AdminLogin = () => {
     const { login, isAuthenticated } = useAuth();
-    const { isDarkTheme } = useTheme();
     const navigate = useNavigate();
     const location = useLocation();
 
@@ -19,6 +16,14 @@ const AdminLogin = () => {
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     const destination = location.state?.from?.pathname || "/admin";
+
+    useEffect(() => {
+        const meta = document.querySelector('meta[name="robots"]');
+        if (meta) meta.setAttribute("content", "noindex, nofollow");
+        return () => {
+            if (meta) meta.setAttribute("content", "index, follow");
+        };
+    }, []);
 
     useEffect(() => {
         if (isAuthenticated) {
@@ -51,6 +56,11 @@ const AdminLogin = () => {
 
     return (
         <div className="admin-login-page">
+            <div className="admin-login-aurora" aria-hidden="true">
+                <span className="admin-aurora-blob admin-aurora-1" />
+                <span className="admin-aurora-blob admin-aurora-2" />
+            </div>
+
             <div className="admin-login-topbar">
                 <Link to="/" className="admin-btn admin-btn-ghost">
                     ← Voltar ao Portfólio
@@ -59,21 +69,26 @@ const AdminLogin = () => {
             </div>
 
             <div className="admin-login-card">
-                <div className="admin-window-bar" aria-hidden="true">
-                    <span className="admin-dot"></span>
-                    <span className="admin-dot"></span>
-                    <span className="admin-dot"></span>
-                </div>
+                <div className="admin-card-accent-bar" aria-hidden="true" />
 
                 <div className="admin-login-body">
                     <div className="admin-login-brand">
-                        <img
-                            src={isDarkTheme ? logoDark : logoLight}
-                            alt="Logo LB"
-                            className="admin-login-logo"
-                        />
+                        <div className="admin-star-brand">
+                            <svg
+                                className="admin-star-icon"
+                                viewBox="0 0 32 32"
+                                fill="none"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M16 2L18.8 13.2L30 16L18.8 18.8L16 30L13.2 18.8L2 16L13.2 13.2L16 2Z"
+                                    fill="currentColor"
+                                />
+                            </svg>
+                            <span>Laysa</span>
+                        </div>
                         <h1>Painel Admin</h1>
-                        <p>Gerencie os projetos e tecnologias do seu portfólio.</p>
+                        <p>Gerencie todo o conteúdo, projetos e tecnologias do seu portfólio.</p>
                     </div>
 
                     {error && (
