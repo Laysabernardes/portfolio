@@ -29,3 +29,9 @@ export const updateService = (id, dataToUpdate) =>
     )
         .populate("technologies", POPULATE_FIELDS)
         .exec();
+
+export const clearOtherFeaturedService = (excludeId) =>
+    Projects.updateMany(
+        excludeId ? { _id: { $ne: excludeId } } : {},
+        { $set: { featured: false } }
+    );
