@@ -1,86 +1,78 @@
-@import url('https://fonts.googleapis.com/css2?family=Asul:wght@400;700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Code+Pro:wght@500;600;700&display=swap');
 
 :root {
-  /* Cores para o tema claro */
-  --loader-fundo: #C7B0E1;
-  --loader-carregamento: #7c4c86;
+  /* Paleta roxa da Laysa + ritmo editorial color-blocked (Tema Claro) */
+  --loader-fundo: #dcd0f5;
+  --loader-carregamento: #4b2a96;
 
-  --welcome-fundo: #9d85bb;
-  --welcome-fonte: #f4f4f5;
-  --welcome-destaque-fonte: linear-gradient(120deg, #4805a0, #a213e4);
-  --welcome-button: #8947ec;
-  --welcome-button-hover: linear-gradient(90deg, #7f59b4, #9711d4);
+  /* Superfícies de bloco alternadas */
+  --fundo: #f9f6f1;            /* creme editorial quente */
+  --fundo-alt: #ffffff;        /* fundo limpo de alto contraste para Stack */
+  --band-hero: #d7cdf5;        /* lavanda-periwinkle vibrante */
+  --band-statement: #4c2e9c;   /* roxo-índigo marcante (bloco statement) */
+  --band-soft: #e6dcf8;        /* bloco lavanda médio */
+  --band-divider: #5b32b8;     /* faixa contrastante de estrelas */
+  --band-footer: #3b1f82;      /* roxo profundo para o rodapé */
+  --ribbon-bg: #261057;        /* faixa marquee escura contrastada */
+  --ribbon-text: #f3ecff;
+  --ribbon-accent: #d9a7ff;
 
-  --fundo: #ddc0ff;
-  --background-color: #C7B0E1;
-  --nav-menu: #D9D9D9;
-  --nav-menu2: aliceblue;
-  --nav-destaque: black;
-  --nav-barra: #1E0044;
+  --background-color: rgba(196, 180, 236, 0.94);
+  --nav-menu: #efe9fc;
+  --nav-destaque: #4c2e9c;
+  --cor-fonte: #231047;
+  --cor-fonte-muted: #5a467d;
 
-  --cor-fonte: black;
+  /* Cards & bordas */
+  --surface: #ffffff;
+  --surface-elevated: #f6f2fc;
+  --surface-tint: #ebe2fa;
+  --border-subtle: rgba(59, 31, 130, 0.12);
+  --border-strong: rgba(59, 31, 130, 0.26);
+  --shadow-sm: 0 4px 16px rgba(35, 16, 71, 0.06);
+  --shadow-md: 0 14px 36px rgba(35, 16, 71, 0.1);
+  --shadow-lg: 0 24px 56px rgba(35, 16, 71, 0.16);
 
+  /* Acentos da marca */
+  --brand-deep: #231047;
+  --brand-primary: #5e38b8;
+  --brand-accent: #7a42e0;
+  --brand-bright: #a66cf7;
+  --brand-lavender: #c7b0e1;
+  --brand-soft: #e9deff;
+  --brand-cta: #5e38b8;
+  --brand-cta-hover: #472496;
+  --brand-gradient: linear-gradient(125deg, #4c2e9c 0%, #7a42e0 60%, #a66cf7 100%);
+  --brand-badge-bg: rgba(122, 66, 224, 0.11);
+  --brand-badge-text: #4c2e9c;
+
+  /* Cores dos cards verticais de pilares (harmonia na família roxa/lavanda/ameixa) */
+  --pillar-1: #3b1f82;
+  --pillar-2: #6b3ec7;
+  --pillar-3: #9a5ee6;
+  --pillar-4: #d8c7fa;
+
+  /* Fontes */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', 'Roboto', -apple-system, sans-serif;
+  --font-mono: 'Source Code Pro', Menlo, Monaco, Consolas, monospace;
+
+  /* Toggle */
   --botao-cor1: #874CDD;
   --botao-cor2: #1E0044;
   --botao-sol: #d8860b;
   --botao-lua: #C7B0E1;
 
-  --circulo1: #8d75b3;
-  --circulo2: #77448b;
-  --circulo3: #84598d;
-
-  --presentation: #947BB2;
-  --detalhe: #7e57aa;
-  --fonte-presentation: white;
-  --destaque-fonte-presentation: linear-gradient(120deg, #1E0044, #B923FF);
-  --highlight-color: #5c1ab3;
-
-  --tech: #684B93;
-  --fonte-tech: white;
-  --titulo-tech: #492875;
-  --h2-tech: rgba(252, 252, 252, 0.6);
-  --btn-outro: #692BC5;
-  --btn-back: #874CDD;
-  --btn-front: #A179DC;
-  --btn-reset: rgb(207, 35, 35);
-  --container-icon: linear-gradient(90deg, #684B93, #B07FF9);
-  --container-nivel: #7335cf;
-  --border-nivel: #492875;
-  --button-hover-color: #2E0E5B;
-
-  --font-project-categoria: black;
-  --fundo-project: #E9DEFF;
-  --sombra-project: 0px 10px 24px rgba(30, 0, 68, 0.16);
-  --button-project-tech: #492875;
-  --button-fonte-project-tech: white;
-  --font-project-descricao: #1f1433;
-  --button-link-project: #8338EC;
-  --button-link-project-hover: linear-gradient(90deg, #8338EC, #B923FF);
-  --button-link-project-fonte: white;
-  --image-project: #492875;
-  --btn-paginacao-project: #6e00ff;
-  --btn-paginacao-project-fonte: white;
-  --btn-paginacao-project-hover: linear-gradient(90deg, #6e00ff, #B923FF);
-  --btn-paginacao-project-disabled: #afabab;
-  --btn-paginacao-project-fonte2: #ffffff;
-  --wrapper-project: #874CDD;
-  --wrapper-project-fonte: rgb(52, 12, 90);
-
-  --footer-fundo: #b58dbe;
-  --footer-fonte: #1c102b;
-  --footer-hr: #7c4c86;
-
-  /* Tokens do Painel Admin (derivados da paleta principal) */
+  /* Admin */
   --admin-surface: #f4eeff;
   --admin-card: #ffffff;
   --admin-card-alt: #ede3ff;
   --admin-border: rgba(73, 40, 117, 0.18);
   --admin-text: #1e0044;
   --admin-text-muted: #5a4278;
-  --admin-accent: #7a34e0;
-  --admin-accent-hover: #5e20ba;
-  --admin-accent-soft: rgba(131, 56, 236, 0.12);
+  --admin-accent: #6b3ec7;
+  --admin-accent-hover: #4c2e9c;
+  --admin-accent-soft: rgba(107, 62, 199, 0.12);
   --admin-danger: #c92a2a;
   --admin-danger-soft: rgba(201, 42, 42, 0.12);
   --admin-success: #2b8a3e;
@@ -89,66 +81,58 @@
 }
 
 .dark-theme {
-  /* Cores para o tema escuro */
-  --loader-fundo: #492875;
+  --loader-fundo: #15052e;
   --loader-carregamento: #b07ff9;
 
-  --fundo: #240b46;
+  --fundo: #16052e;
+  --fundo-alt: #1b0738;
+  --band-hero: #260d4f;
+  --band-statement: #3d1d82;
+  --band-soft: #280f54;
+  --band-divider: #4b249e;
+  --band-footer: #110324;
+  --ribbon-bg: #b07ff9;
+  --ribbon-text: #1a0638;
+  --ribbon-accent: #3d1d82;
 
-  --background-color: #15022E;
-  --nav-menu: #2d0e59;
-  --nav-menu2: black;
-  --nav-destaque: #C7B0E1;
-  --nav-barra: #d8860b;
+  --background-color: rgba(24, 7, 54, 0.94);
+  --nav-menu: #240b46;
+  --nav-destaque: #c7b0e1;
+  --cor-fonte: #f7f2ff;
+  --cor-fonte-muted: #cbb7e8;
 
-  --cor-fonte: #E9DEFF;
+  --surface: #230c47;
+  --surface-elevated: #2d1159;
+  --surface-tint: #38176b;
+  --border-subtle: rgba(199, 176, 225, 0.16);
+  --border-strong: rgba(199, 176, 225, 0.32);
+  --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.5);
+
+  --brand-deep: #f3ecff;
+  --brand-primary: #b07ff9;
+  --brand-accent: #b78aff;
+  --brand-bright: #e0b3ff;
+  --brand-lavender: #684b93;
+  --brand-soft: #2e0e5b;
+  --brand-cta: #9c5cff;
+  --brand-cta-hover: #b482ff;
+  --brand-gradient: linear-gradient(125deg, #b07ff9 0%, #9c5cff 55%, #de8aff 100%);
+  --brand-badge-bg: rgba(176, 127, 249, 0.18);
+  --brand-badge-text: #efe5ff;
+
+  --pillar-1: #5a2ec2;
+  --pillar-2: #7b4ce0;
+  --pillar-3: #9e6df0;
+  --pillar-4: #c8a6ff;
 
   --botao-cor1: #3d0a71;
   --botao-cor2: #b17ef7;
 
-  --presentation: #2E0E5B;
-  --detalhe: #614b81;
-  --fonte-presentation: white;
-  --destaque-fonte-presentation: linear-gradient(120deg, #9d5cff, #df5eff);
-  --highlight-color: #8747e6;
-
-  --tech: #763acf;
-  --titulo-tech: #B07FF9;
-  --h2-tech: rgba(252, 252, 252, 0.55);
-  --btn-outro: #32145F;
-  --btn-back: #4F07BA;
-  --btn-front: #572C98;
-  --container-icon: linear-gradient(90deg, #4F07BA, #572C98);
-  --container-nivel: #400292;
-  --border-nivel: #874CDD;
-  --button-hover-color: #874CDD;
-
-  --font-project-categoria: #E9DEFF;
-  --fundo-project: #330775;
-  --sombra-project: 0px 10px 24px rgba(0, 0, 0, 0.35);
-  --button-project-tech: #d76ef1;
-  --button-fonte-project-tech: #E9DEFF;
-  --font-project-descricao: #E9DEFF;
-  --button-link-project: #bc2cf5;
-  --button-link-project-hover: linear-gradient(90deg, #8338EC, #cf0fff);
-  --button-link-project-fonte: white;
-  --image-project: #8338EC;
-  --btn-paginacao-project: #4e05ad;
-  --btn-paginacao-project-fonte: white;
-  --btn-paginacao-project-hover: linear-gradient(90deg, #8917e7, #2c0e5b);
-  --btn-paginacao-project-disabled: #6d5f82;
-  --btn-paginacao-project-fonte2: rgba(233, 222, 255, 0.95);
-  --wrapper-project: #6738ad;
-  --wrapper-project-fonte: rgba(233, 222, 255, 0.93);
-
-  --footer-fundo: #3d2163;
-  --footer-fonte: #f3ecff;
-  --footer-hr: #8d68b5;
-
-  /* Tokens do Painel Admin (escuro) */
   --admin-surface: #15022e;
-  --admin-card: #240c4a;
-  --admin-card-alt: #2f125e;
+  --admin-card: #210942;
+  --admin-card-alt: #2e0e5b;
   --admin-border: rgba(176, 127, 249, 0.24);
   --admin-text: #f3ecff;
   --admin-text-muted: #c7b0e1;
@@ -170,9 +154,7 @@ body {
 }
 
 body {
-  font-family: 'Asul', 'Montserrat', 'Source Code Pro', 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background-color: var(--fundo);
@@ -180,8 +162,72 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-code {
-  font-family: 'Source Code Pro', Menlo, Monaco, Consolas, 'Courier New', monospace;
+code,
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Blocos e tipografia editorial */
+.v2-section {
+  position: relative;
+  padding: clamp(60px, 8vw, 100px) clamp(18px, 4vw, 32px);
+  background-color: var(--fundo);
+}
+
+.v2-section-alt {
+  background-color: var(--band-soft);
+}
+
+.v2-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.v2-section-header {
+  max-width: 680px;
+  margin-bottom: clamp(28px, 4vw, 46px);
+}
+
+.v2-section-header-center {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.v2-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-accent);
+  margin-bottom: 12px;
+}
+
+.v2-section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--cor-fonte);
+  margin-bottom: 14px;
+}
+
+.v2-section-title em {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--brand-accent);
+}
+
+.v2-section-subtitle {
+  font-size: clamp(0.96rem, 1.4vw, 1.05rem);
+  line-height: 1.65;
+  color: var(--cor-fonte-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -193,4 +239,50 @@ code {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Skeleton shimmer reutilizável para carregamento elegante (cold start) */
+.v2-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-tint);
+  border-radius: 10px;
+}
+
+.v2-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  animation: v2Shimmer 1.4s infinite;
+}
+
+.dark-theme .v2-skeleton::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(233, 222, 255, 0.14),
+    transparent
+  );
+}
+
+@keyframes v2Shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.v2-coldstart-note {
+  margin-bottom: 18px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--cor-fonte-muted);
 }

@@ -1,27 +1,30 @@
 import React, { useState, useEffect } from "react";
-import { logoLight, logoDark } from "../../../assets/images.js";
-import { PROFILE, NAV_ITEMS } from "../../../constants/portfolio.js";
-import { useTheme } from "../../../context/ThemeContext";
+import { Curriculo } from "../../../assets/images.js";
+import { NAV_ITEMS } from "../../../constants/portfolio.js";
+import { useContent } from "../../../context/ContentContext";
 import ThemeToggleButton from "../../shared/ThemeToggleButton.js";
 import "./Header.css";
 
 function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
-    const { isDarkTheme } = useTheme();
+    const [isScrolled, setIsScrolled] = useState(false);
+    const { content } = useContent();
+    const { profile } = content;
+    const resumeHref = profile.resumeURL?.trim() || Curriculo;
+    const isExternalResume = Boolean(profile.resumeURL?.trim());
 
     useEffect(() => {
+        const handleScroll = () => setIsScrolled(window.scrollY > 18);
         const handleKeyDown = (event) => {
-            if (event.key === "Escape") {
-                setMenuOpen(false);
-            }
+            if (event.key === "Escape") setMenuOpen(false);
         };
+        window.addEventListener("scroll", handleScroll, { passive: true });
         window.addEventListener("keydown", handleKeyDown);
-        return () => window.removeEventListener("keydown", handleKeyDown);
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+            window.removeEventListener("keydown", handleKeyDown);
+        };
     }, []);
-
-    const navToggle = () => {
-        setMenuOpen((prev) => !prev);
-    };
 
     const scrollToSection = (event, id) => {
         event.preventDefault();
@@ -33,23 +36,26 @@ function Navbar() {
     };
 
     return (
-        <header className="site-header">
+        <header className={`site-header ${isScrolled ? "scrolled" : ""}`}>
             <nav className="nav" aria-label="Navegação principal">
-                <div className="header_container">
-                    <a
-                        href={PROFILE.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="header_brand_link"
+                <a
+                    href="#inicio"
+                    onClick={(e) => scrollToSection(e, "inicio")}
+                    className="header_brand_link"
+                >
+                    <svg
+                        className="header_star"
+                        viewBox="0 0 32 32"
+                        fill="none"
+                        aria-hidden="true"
                     >
-                        <img
-                            className="header_logo"
-                            src={isDarkTheme ? logoDark : logoLight}
-                            alt="Logo escrito LB em letra cursiva"
+                        <path
+                            d="M16 2L18.8 13.2L30 16L18.8 18.8L16 30L13.2 18.8L2 16L13.2 13.2L16 2Z"
+                            fill="currentColor"
                         />
-                        <span className="header_titulo">{PROFILE.shortName}</span>
-                    </a>
-                </div>
+                    </svg>
+                    <span className="header_titulo">Laysa</span>
+                </a>
 
                 <div className="nav_lista">
                     <ul className={`nav_menu ${menuOpen ? "nav_active" : ""}`}>
@@ -64,6 +70,17 @@ function Navbar() {
                                 </a>
                             </li>
                         ))}
+                        <li className="nav_cta_item">
+                            <a
+                                href={resumeHref}
+                                download={!isExternalResume}
+                                target={isExternalResume ? "_blank" : undefined}
+                                rel={isExternalResume ? "noopener noreferrer" : undefined}
+                                className="nav_cv_btn"
+                            >
+                                Currículo
+                            </a>
+                        </li>
                         <li className="nav_theme_item">
                             <ThemeToggleButton id="header-darkmode-toggle" />
                         </li>
@@ -72,7 +89,7 @@ function Navbar() {
 
                 <button
                     type="button"
-                    onClick={navToggle}
+                    onClick={() => setMenuOpen((prev) => !prev)}
                     className={`nav_toggler ${menuOpen ? "toggle" : ""}`}
                     aria-label={menuOpen ? "Fechar menu de navegação" : "Abrir menu de navegação"}
                     aria-expanded={menuOpen}

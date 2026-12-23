@@ -1,129 +1,111 @@
 .footer {
-    padding: clamp(28px, 5vw, 48px) clamp(16px, 4vw, 32px) 24px;
+    background: var(--band-footer);
+    color: #f5f0ff;
+    padding: clamp(56px, 8vw, 88px) clamp(18px, 4vw, 32px) 32px;
+}
+
+.footer-cta-card {
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: clamp(28px, 4vw, 48px);
+    align-items: center;
+    padding-bottom: clamp(36px, 5vw, 52px);
+}
+
+.footer-cta-text .v2-eyebrow {
+    color: #e4d4ff;
+}
+
+.footer-cta-text h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.2vw, 3.1rem);
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.footer-cta-text p {
+    font-size: 1rem;
+    line-height: 1.68;
+    color: rgba(245, 240, 255, 0.82);
+    max-width: 460px;
+}
+
+.footer-cta-actions {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: var(--footer-fonte);
-}
-
-.footer-content {
-    width: min(100%, 1040px);
-    margin: 0 auto 24px;
-    display: grid;
-    grid-template-columns: 1.3fr 1fr 0.9fr;
-    gap: clamp(20px, 4vw, 40px);
-    align-items: center;
-}
-
-.footer-titulo {
-    font-size: clamp(2.1rem, 4vw, 3rem);
-    font-weight: 400;
-    margin-bottom: 10px;
-}
-
-.footer-despedida {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.98rem;
-    line-height: 1.55;
-    max-width: 340px;
-}
-
-.footer-contato h3 {
-    font-size: 1.35rem;
-    font-weight: 600;
-    margin-bottom: 14px;
-}
-
-.footer-contato ul {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 0;
-    list-style: none;
-}
-
-.footer-contato a {
-    display: inline-flex;
-    transition: transform 0.2s ease;
-}
-
-.footer-contato a:hover {
-    transform: translateY(-3px);
-}
-
-.footer-contato img {
-    width: 44px;
-    height: 44px;
-}
-
-.footer-img {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.footer-img img {
-    width: min(100%, 180px);
-    height: auto;
-}
-
-.footer-divider {
-    border: none;
-    border-top: 5px solid var(--footer-hr);
-    border-radius: 999px;
-    width: min(100%, 1040px);
-    margin: 0 auto;
-}
-
-.footer-bottom {
-    width: min(100%, 1040px);
-    margin-top: 18px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
     gap: 12px;
 }
 
+.footer-btn-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.footer-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 18px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.footer-btn-primary {
+    background: #efe5ff;
+    color: #261057;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+.footer-btn-primary:hover {
+    background: #ffffff;
+    transform: translateY(-2px);
+}
+
+.footer-btn-ghost {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(233, 222, 255, 0.28);
+    color: #f5f0ff;
+}
+
+.footer-btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.footer-bottom {
+    padding-top: 22px;
+    border-top: 1px solid rgba(233, 222, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
 .footer-copy {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.9rem;
+    font-size: 0.84rem;
+    color: rgba(245, 240, 255, 0.72);
 }
 
-.footer-admin-link {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 600;
-    opacity: 0.72;
-    padding: 4px 10px;
-    border-radius: 8px;
-    border: 1px solid transparent;
-    transition: opacity 0.2s ease, border-color 0.2s ease;
-}
-
-.footer-admin-link:hover {
-    opacity: 1;
-    border-color: var(--footer-hr);
-}
-
-@media screen and (max-width: 768px) {
-    .footer-content {
+@media screen and (max-width: 860px) {
+    .footer-cta-card {
         grid-template-columns: 1fr;
-        text-align: center;
-        justify-items: center;
     }
 
-    .footer-despedida {
-        margin: 0 auto;
-    }
-
-    .footer-contato ul {
-        justify-content: center;
-    }
-
-    .footer-img img {
-        width: 140px;
+    .footer-btn-row {
+        grid-template-columns: 1fr;
     }
 
     .footer-bottom {
