@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="starGrad" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a66cf7" />
+      <stop offset="55%" stop-color="#7a42e0" />
+      <stop offset="100%" stop-color="#4c2e9c" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M32 4L38.4 25.6L60 32L38.4 38.4L32 60L25.6 38.4L4 32L25.6 25.6L32 4Z"
+    fill="url(#starGrad)"
+  />
+</svg>
